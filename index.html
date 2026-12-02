@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A meeting that ends with a decision</title>
+<meta name="description" content="Twenty minutes on conflict in teams and the leader's part in it. A learning platform by Group 3A.">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --page:#FFFFFF;
+  --calm:#E5ECF4;
+  --paper:#FBF7EE;
+  --text:#333A44;
+  --navy:#1B222B;
+  --navy2:#2E3A49;
+  --note:#687383;
+  --note2:#566070;
+  --red:#D7382E;
+  --pen:#2747A6;
+  --butter:#F8E190;
+  --sage:#A8C89B;
+  --coral:#E4806A;
+  --sand:#EBD9BD;
+  --sand2:#D9BF98;
+  --face:"Manrope","Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--page);color:var(--text);font:500 17px/1.55 var(--face);padding-bottom:6.5rem}
+.wrap{max-width:34rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3,p,ol,ul,dl,dd,figure,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ol,ul{list-style:none}
+a{color:var(--pen)}
+strong{font-weight:800;color:var(--navy)}
+.skip{position:absolute;left:-999rem}
+.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.7rem 1rem;border-radius:999px;z-index:20}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+p + p{margin-top:.85rem}
+.note{color:var(--note);font-size:.93rem;line-height:1.5}
+.band .note,.paper .note{color:var(--note2)}
+.src{font-size:.9em;white-space:nowrap;font-weight:500}
+
+/* drawings: navy line, flat shapes */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ln{fill:none;stroke:var(--line,var(--navy2));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.f-sand{fill:var(--sand)}.f-sand2{fill:var(--sand2)}.f-paper{fill:var(--paper)}.f-navy{fill:var(--navy2)}.f-calm{fill:var(--calm)}.f-red{fill:var(--red)}.f-white{fill:#fff}
+.scene{background:var(--calm);border-radius:1.75rem;padding:1.1rem 1rem 1rem;margin-top:1.5rem}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.scene figcaption{margin-top:.7rem;font-size:.93rem;line-height:1.45;color:var(--note2)}
+
+/* cover */
+#cover{padding-top:1.6rem}
+h1{font-size:2.35rem;line-height:1.04;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+.topic{margin-top:.75rem;font-size:1.1rem;line-height:1.35;color:var(--text)}
+.lead{margin-top:1.6rem}
+.goal{margin-top:1rem;font-weight:800;color:var(--navy);font-size:1.08rem;line-height:1.45}
+h2{font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.015em;color:var(--navy)}
+.paper h2 + .note{margin-top:.5rem}
+
+/* the table and the paper on it */
+.band{background:var(--calm);margin-top:2.6rem;padding:2rem 0 2.2rem;position:relative;z-index:0}
+.paper{background:var(--paper);border-radius:6px;padding:1.3rem 1.15rem 1.2rem;position:relative;box-shadow:0 0 0 1px rgba(46,58,73,.13),5px 6px 0 rgba(46,58,73,.10)}
+.paper::before{content:"";position:absolute;inset:0;background:#F1E9D8;border-radius:6px;transform:rotate(-1.3deg);z-index:-1;box-shadow:0 0 0 1px rgba(46,58,73,.10)}
+.called{margin-top:.9rem}
+.called div{display:grid;grid-template-columns:5.4rem 1fr;gap:.6rem;padding:.2rem 0}
+.called dt{color:var(--note2)}
+.called dd{font-weight:800;color:var(--pen)}
+.agenda ol{margin-top:1rem;border-top:2px solid var(--navy2)}
+.agenda li{display:grid;grid-template-columns:1.9rem 1fr auto;gap:.6rem;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(46,58,73,.16);color:var(--navy);font-weight:700}
+.agenda .n{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
+.agenda .t{white-space:nowrap;font-weight:500}
+.agenda .later{color:var(--note2);font-weight:500}
+.agenda .later .n{background:transparent;color:var(--note2);box-shadow:inset 0 0 0 2px rgba(86,96,112,.55)}
+.agenda .sum{display:grid;grid-template-columns:1fr auto;gap:.5rem;padding:.7rem 0 0;font-weight:800;color:var(--navy);margin:0}
+.band .paper + .note{margin-top:1.5rem}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.4rem;margin-top:1.5rem;padding:.6rem 1.2rem;border:0;border-radius:999px;background:var(--navy);color:#fff;font:800 1.03rem/1.2 var(--face);text-align:center;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.btn.plain{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy2)}
+
+/* agenda items */
+.item{margin-top:4rem}
+.itemhead{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.75rem;align-items:center}
+.itemhead .n{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
+.itemhead .t{white-space:nowrap;font-size:.9rem;font-weight:700;color:var(--navy2);background:var(--calm);border-radius:999px;padding:.3rem .75rem}
+.item > p{margin-top:1.1rem}
+
+/* item 1: the wire */
+.bubble{position:relative;margin:0 0 .3rem 1.2rem;display:inline-block;max-width:calc(100% - 2.4rem);background:var(--paper);border-radius:1.3rem;padding:.6rem 1rem;font-weight:800;color:var(--pen);line-height:1.35;box-shadow:0 0 0 2px var(--navy2);min-height:2.6rem}
+.bubble::after{content:"";position:absolute;left:3.4rem;bottom:-.62rem;width:1rem;height:1rem;background:var(--paper);transform:rotate(45deg) skew(12deg,12deg);box-shadow:2px 2px 0 0 var(--navy2)}
+.bubble.empty{color:var(--note2);font-weight:500}
+.bubble.gone{visibility:hidden}
+#wire .far{display:none}
+#wire.away .near{display:none}
+#wire.away .far{display:inline}
+
+/* choices: pills */
+.choices{margin-top:1.3rem}
+.choices legend{font-weight:800;color:var(--navy);padding-bottom:.3rem;font-size:1.05rem}
+.choice{display:flex;gap:.8rem;align-items:center;min-height:3.5rem;padding:.75rem 1.15rem;border-radius:1.75rem;background:var(--calm);color:var(--navy);margin-top:.6rem;cursor:pointer;position:relative;font-weight:700;line-height:1.35}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.dot{flex:none;width:1.55rem;height:1.55rem;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--navy2);position:relative}
+.choice.on{background:var(--navy);color:#fff}
+.choice.on .dot{background:var(--paper);box-shadow:none}
+.choice.on .dot::after{content:"";position:absolute;left:.52rem;top:.24rem;width:.42rem;height:.78rem;border:solid var(--navy);border-width:0 3px 3px 0;border-radius:1px;transform:rotate(42deg)}
+.choice:has(input:focus-visible){outline:3px solid var(--pen);outline-offset:3px}
+.choice input:focus-visible ~ .dot{box-shadow:inset 0 0 0 2px var(--navy2),0 0 0 3px var(--pen)}
+.answer{margin-top:1.1rem;padding:1rem 1.1rem;border-radius:6px;background:var(--paper);color:var(--navy);box-shadow:0 0 0 1px rgba(46,58,73,.13),4px 5px 0 rgba(46,58,73,.10)}
+.answer:empty{display:none}
+
+/* item 2: three sheets, one stack */
+.desk{background:var(--calm);border-radius:1.75rem;padding:1rem .8rem 1.7rem;margin-top:1.5rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem;padding:0 .7rem;position:relative;z-index:3;align-items:end}
+.tab{font:800 .98rem/1.1 var(--face);color:var(--navy);min-height:2.9rem;padding:.3rem .2rem;border:2px solid var(--navy2);border-bottom:0;border-radius:.95rem .95rem 0 0;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0}
+.tab[aria-selected="true"]{min-height:3.5rem;margin-bottom:-2px;position:relative}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:.55rem;width:1.6rem;height:3px;margin-left:-.8rem;border-radius:2px;background:var(--navy)}
+.standard{background:var(--butter)}
+.authority{background:var(--sage)}
+.each{background:var(--coral)}
+.pile{position:relative;z-index:1}
+.stack.js .pile::before,.stack.js .pile::after{content:"";position:absolute;inset:0;border:2px solid var(--navy2);border-radius:.5rem}
+.stack.js .pile::before{background:var(--b1);transform:rotate(-1.7deg) translate(-2px,6px)}
+.stack.js .pile::after{background:var(--b2);transform:rotate(1.5deg) translate(3px,11px)}
+.pile[data-front="standard"]{--b1:var(--sage);--b2:var(--coral)}
+.pile[data-front="authority"]{--b1:var(--butter);--b2:var(--coral)}
+.pile[data-front="each"]{--b1:var(--butter);--b2:var(--sage)}
+.sheet{position:relative;z-index:2;border:2px solid var(--navy2);border-radius:.5rem;padding:1.15rem 1rem 1.1rem;color:var(--navy)}
+.sheet + .sheet{margin-top:1rem}
+.sheet h3{font-size:1.15rem;font-weight:800;margin-bottom:.5rem}
+.stack.js .sheet{margin-top:0}
+.stack.js .sheet h3{display:none}
+.stack.js .sheet[hidden]{display:none}
+.sheet .what{font-weight:800;font-size:1.08rem;line-height:1.4}
+.sheet .paperline{margin-top:.5rem;font-size:.94rem;line-height:1.5}
+.sheet .sounds{margin-top:.6rem}
+.goes{margin-top:1rem;padding-top:.9rem;border-top:2px solid rgba(27,34,43,.3)}
+.goes-h{font-weight:800}
+.bars li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem .6rem;align-items:baseline;padding:.45rem 0 0}
+.bl{font-weight:700}
+.bv{font-weight:800;font-variant-numeric:tabular-nums}
+.bt{flex:0 0 100%;height:.85rem;background:rgba(27,34,43,.16);border-radius:.4rem .55rem .45rem .5rem;overflow:hidden}
+.bt i{display:block;height:100%;min-width:4px;background:var(--navy2);border-radius:.4rem .6rem .5rem .35rem}
+.barsnote{margin-top:.7rem;font-size:.9rem;line-height:1.45}
+details{margin-top:.9rem;border-top:2px solid rgba(27,34,43,.3)}
+summary{list-style:none;cursor:pointer;min-height:3rem;display:flex;align-items:center;gap:.6rem;font-weight:800}
+summary span{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:2px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:1.6rem;height:1.6rem;flex:none;border-radius:50%;background:var(--navy2) linear-gradient(#fff,#fff) center/.8rem 2px no-repeat;box-shadow:none}
+details:not([open]) summary::before{background:linear-gradient(#fff,#fff) center/.8rem 2px no-repeat,linear-gradient(#fff,#fff) center/2px .8rem no-repeat,var(--navy2)}
+details[open] .closed,details:not([open]) .open{display:none}
+details li{padding:.4rem 0 .4rem 1.05rem;position:relative}
+details li::before{content:"";position:absolute;left:0;top:1.05rem;width:.42rem;height:.42rem;border-radius:50%;background:var(--navy)}
+.desknote + .desknote{margin-top:.7rem}
+.desknote{margin:1.6rem .5rem 0;font-size:.93rem;line-height:1.5;color:var(--note2)}
+.both{margin-top:2.2rem;padding:1.2rem 1rem 1.3rem}
+.both svg{display:block;width:11.5rem;max-width:70%;height:auto;overflow:visible;margin:0 auto .6rem}
+.bothhead{text-align:center;font-size:1.05rem}
+.slip{margin-top:1rem;color:var(--navy);padding:1rem 1rem}
+.slip:nth-of-type(odd){transform:rotate(-.4deg)}
+.both .desknote{margin:1.3rem .3rem 0}
+.ours{color:var(--note2)}
+
+/* sorting: the same three tabs, in the same places */
+.sort{margin-top:2.6rem}
+.sort legend{font-weight:800;color:var(--navy);font-size:1.05rem;padding:0}
+.sort .q{margin-top:.4rem}
+.said{font-weight:800;color:var(--pen)}
+.sortrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem;margin-top:1rem;align-items:end}
+.st{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.6rem;padding:.4rem .25rem;border:2px solid var(--navy2);border-radius:.95rem .95rem .35rem .35rem;font-weight:800;color:var(--navy);cursor:pointer;line-height:1.15}
+.st input{position:absolute;opacity:0;width:1px;height:1px}
+.st.on{min-height:4.3rem;box-shadow:0 0 0 2px var(--navy2);padding-bottom:1.2rem}
+.st.on::after{content:"";position:absolute;left:50%;bottom:.5rem;width:.42rem;height:.78rem;margin-left:-.25rem;border:solid var(--navy);border-width:0 3px 3px 0;border-radius:1px;transform:rotate(42deg)}
+.st:has(input:focus-visible){outline:3px solid var(--pen);outline-offset:3px}
+.st input:focus-visible + span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+
+/* minutes */
+#minutes{margin-top:4rem;padding-top:2.4rem}
+.record{margin-top:1rem;border-top:2px solid var(--navy2)}
+.record div{padding:.65rem 0;border-bottom:1px solid rgba(46,58,73,.16)}
+.record dt{font-weight:500;color:var(--note2);font-size:.93rem}
+.record dd{margin-top:.1rem;font-weight:800;color:var(--pen);overflow-wrap:anywhere;line-height:1.4}
+.record dd.none{color:var(--note2);font-weight:500}
+.signrow{margin-top:1.1rem}
+.sigbox{position:relative}
+.signrow svg.sig{display:block;width:100%;height:auto;overflow:visible}
+.sigline{fill:none;stroke:var(--navy2);stroke-width:1.6;stroke-linecap:round}
+.sigpath{fill:none;stroke:var(--pen);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease-in-out}
+.signed .sigpath{stroke-dashoffset:0}
+.landed{position:absolute;right:7%;bottom:17%;width:2.6rem;height:auto;overflow:visible;opacity:0;transform:translate(-2.5rem,-6.5rem) rotate(-28deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .75s,opacity .25s linear .75s;pointer-events:none}
+.signed .landed{opacity:1;transform:rotate(7deg)}
+.signlabel{margin-top:.2rem;font-size:.93rem;color:var(--note2)}
+#signnote{margin-top:1.4rem}
+#copynote{margin-top:.7rem}
+#copynote:empty{display:none}
+#copyfallback{display:none;width:100%;min-height:9rem;margin-top:.8rem;font:500 1rem/1.4 var(--face);color:var(--pen);background:var(--paper);border:2px solid var(--navy2);padding:.7rem;border-radius:.6rem}
+footer{margin-top:2.2rem;font-size:.88rem;line-height:1.5;color:var(--note)}
+footer p + p{margin-top:.6rem}
+
+/* the edge of the minutes, always in reach of the thumb */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--navy);color:#fff;border-radius:1.3rem 1.3rem 0 0;padding:.7rem 0 calc(.7rem + env(safe-area-inset-bottom))}
+#bar .in{max-width:34rem;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:2rem}
+#bar .txt{flex:1;min-width:0}
+#where{font-size:.8rem;line-height:1.3;color:#B8C4D2}
+#last{font-weight:700;font-size:.96rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tomin{flex:none;min-height:2.9rem;margin:0;width:auto;padding:0 1rem;background:var(--paper);color:var(--navy)}
+.minwrap{position:relative;flex:none;display:block}
+#flybar{position:absolute;left:-1.85rem;top:-.45rem;width:2.1rem;height:auto;overflow:visible;transform:rotate(-14deg);--line:#E5ECF4;transition:opacity .3s;pointer-events:none}
+.signed-all #flybar{opacity:0}
+
+@media (min-width:44rem){
+  body{font-size:18px}
+  h1{font-size:3rem}
+  #cover{padding-top:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sigpath,.landed,#flybar{transition:none}
+}
+@media print{#bar,.skip,.btn{display:none}body{padding-bottom:0}}
+
+/* the goal in its three parts */
+.goalbox{margin-top:1.3rem}
+.goalbox .goal{margin:0}
+.goal3 li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.5rem;padding:.75rem .8rem .75rem 1.1rem;background:var(--calm);border-radius:1.3rem;color:var(--navy);font-weight:800;line-height:1.35}
+.goal3 a{flex:none;font-size:.85rem;font-weight:700;color:var(--navy);background:#fff;border-radius:999px;padding:.4rem .75rem;text-decoration:none;white-space:nowrap}
+.mk{font-weight:800;color:var(--navy)}
+.src.long{white-space:normal}
+.desk{position:relative;z-index:0;overflow:hidden}
+.band{overflow:hidden}
+.slip::before,.pairnotes .paper::before{display:none}
+
+/* item 3: the leader's three parts */
+.parts{padding:1.1rem 1rem 1.1rem}
+.part + .part{margin-top:1.2rem;padding-top:1.2rem;border-top:2px dashed rgba(46,58,73,.28)}
+.part h3{margin-top:.55rem;font-size:1.2rem;font-weight:800;color:var(--navy)}
+.part p{margin-top:.35rem;color:var(--navy)}
+.part .tag{margin-top:.15rem;font-size:.9rem;color:var(--note2)}
+.dash{stroke-dasharray:2 7}
+.fit{margin-top:2.2rem;padding:1.3rem 1rem 1.4rem}
+.pairnotes{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:1rem}
+@media (min-width:600px){.pairnotes{grid-template-columns:1fr 1fr}}
+.pairnotes .paper{padding:.9rem 1rem 1rem;color:var(--navy);font-size:.95rem;line-height:1.45}
+.pairnotes .paper:first-child{transform:rotate(-.6deg)}
+.pairnotes b{display:block;font-size:1.02rem;line-height:1.3;margin-bottom:.35rem}
+.fitaim{margin:1.3rem .2rem 0;color:var(--navy)}
+
+/* item 4: six steps, and the layers */
+.steps{margin-top:1.5rem}
+.step{position:relative;padding:0 0 1.2rem 3rem}
+.step::before{content:"";position:absolute;left:1.05rem;top:2.3rem;bottom:.1rem;width:2px;background:rgba(46,58,73,.2)}
+.step:last-child::before{display:none}
+.step h3{font-size:1.08rem;font-weight:800;color:var(--navy);min-height:2.2rem;display:flex;align-items:center;line-height:1.3}
+.sn{position:absolute;left:0;top:0;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem}
+.step.todo .sn{background:#fff;color:var(--note);box-shadow:inset 0 0 0 2px rgba(104,115,131,.6)}
+.step.todo h3{color:var(--note)}
+.step.todo .sbody{display:none}
+.sbody p{margin-top:.45rem}
+.sbody p:empty{display:none}
+.sort.inl{margin-top:.4rem}
+.sort.inl legend{font-size:1rem}
+.sbody .sortrow{margin-left:-3rem}
+.sbody .st,.tool .st{font-size:.93rem}
+.sbody .st span,.tool .st span{white-space:nowrap}
+.layers{margin:1rem 0 .9rem}
+.layer{border:2px solid var(--navy2);border-radius:.5rem;padding:.6rem .9rem .7rem;color:var(--navy);position:relative}
+.layer b{display:block;font-weight:800}
+.layer span{display:block;font-size:.93rem;line-height:1.35}
+.layer.each{text-align:right;z-index:3}
+.layer.authority{text-align:center;z-index:2;margin:-.35rem .55rem 0 -.3rem;transform:rotate(-.9deg);padding-top:.85rem}
+.layer.standard{text-align:left;z-index:1;margin:-.35rem -.25rem 0 .6rem;transform:rotate(.8deg);padding-top:.85rem}
+
+/* item 5 */
+.qk{margin-top:1.5rem}
+.qk legend.said{font-size:1.08rem;line-height:1.4}
+.qk .sortrow{margin-top:.7rem}
+.zone{margin-top:2.6rem}
+.zone h3{font-size:1.25rem;font-weight:800;color:var(--navy)}
+.zone p{margin-top:.3rem}
+.zq{margin-top:1.9rem}
+.sort.zq legend{font-weight:700;font-size:1rem;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.pill{position:relative;display:inline-flex;align-items:center;min-height:2.9rem;padding:.5rem 1.05rem;border-radius:999px;background:var(--calm);color:var(--navy);font-weight:700;cursor:pointer;line-height:1.25}
+.pill input{position:absolute;opacity:0;width:1px;height:1px}
+.pill.on{background:var(--navy);color:#fff}
+.pill.standard,.pill.authority,.pill.each{box-shadow:inset 0 0 0 2px var(--navy2);border-radius:.9rem .9rem .35rem .35rem}
+.pill.standard,.pill.standard.on{background:var(--butter);color:var(--navy)}
+.pill.authority,.pill.authority.on{background:var(--sage);color:var(--navy)}
+.pill.each,.pill.each.on{background:var(--coral);color:var(--navy)}
+.pill.standard.on,.pill.authority.on,.pill.each.on{box-shadow:inset 0 0 0 4px var(--navy);padding-right:2.3rem}
+.pill.standard.on::after,.pill.authority.on::after,.pill.each.on::after{content:"";position:absolute;right:.95rem;top:50%;width:.4rem;height:.74rem;margin-top:-.52rem;border:solid var(--navy);border-width:0 3px 3px 0;border-radius:1px;transform:rotate(42deg)}
+.pill:has(input:focus-visible){outline:3px solid var(--pen);outline-offset:3px}
+.pill input:focus-visible + span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.choices .pills + .answer{margin-top:1rem}
+
+/* item 6: one sheet, written on */
+.tooldesk{padding:1.1rem .8rem 1.5rem}
+.tool{padding:1.3rem 1rem 1.4rem}
+.tstep{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid rgba(46,58,73,.18)}
+.tstep:first-child{margin-top:0;padding-top:0;border-top:0}
+.tstep > legend,.tstep > .tq{position:relative;display:flex;align-items:center;min-height:2.2rem;padding:0 0 0 2.75rem;font-weight:800;color:var(--navy);line-height:1.3;flex-wrap:wrap;gap:0 .4rem}
+.tstep .sub{font-weight:700;color:var(--navy);padding:0}
+.tstep fieldset + fieldset{margin-top:1.15rem}
+.tstep .tq + fieldset{margin-top:.7rem}
+.tnote{margin-top:.7rem;font-size:.93rem;line-height:1.5;color:var(--navy)}
+.write{display:block;width:100%;min-height:5.6rem;margin-top:.8rem;padding:0 .15rem;border:0;border-radius:0;background:repeating-linear-gradient(transparent,transparent calc(1.85rem - 2px),rgba(46,58,73,.3) calc(1.85rem - 2px),rgba(46,58,73,.3) 1.85rem);font:800 1.05rem/1.85rem var(--face);color:var(--pen);resize:none;-webkit-appearance:none;appearance:none}
+.write::placeholder{color:var(--note2);font-weight:500;opacity:1}
+.linkbtn{display:block;background:none;border:0;padding:.7rem 0 .2rem;font:700 .98rem/1.35 var(--face);color:var(--pen);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:2.75rem;text-align:left}
+.btn.small{width:auto;min-height:2.9rem;margin-top:.9rem;padding:.4rem 1.4rem}
+.taken{margin-top:.7rem;font-weight:800;color:var(--pen)}
+.result p{margin-top:.7rem;color:var(--navy)}
+.result .move{font-size:1.2rem;font-weight:800;line-height:1.3}
+.result .lim{font-size:.93rem;color:var(--note2)}
+details.plainfold{margin-top:1.6rem;border-top:2px solid rgba(46,58,73,.2);border-bottom:2px solid rgba(46,58,73,.2)}
+.sub{margin-top:1.8rem;font-weight:800;color:var(--navy);font-size:1.05rem}
+
+/* item 7: three notes to choose from */
+.keeps legend{font-weight:800;color:var(--navy);font-size:1.05rem;line-height:1.45;padding:0}
+.keep{display:block;position:relative;margin-top:1rem;cursor:pointer}
+.keep input{position:absolute;opacity:0;width:1px;height:1px}
+.keep .paper{display:block;padding:1rem 1rem 1.05rem 3.3rem;color:var(--navy);background:var(--paper);box-shadow:0 0 0 2px rgba(46,58,73,.35),5px 6px 0 rgba(46,58,73,.10)}
+.keep .paper::before{display:none}
+.keep b{display:block;font-size:1.12rem;line-height:1.35}
+.keep small{display:block;margin-top:.35rem;font-size:.92rem;line-height:1.5;color:var(--note2)}
+.keep .dot{position:absolute;left:1rem;top:1.05rem}
+.keep.on .paper{box-shadow:0 0 0 3px var(--navy),5px 6px 0 rgba(46,58,73,.10)}
+.keep.on .dot{background:var(--navy);box-shadow:none}
+.keep.on .dot::after{content:"";position:absolute;left:.52rem;top:.24rem;width:.42rem;height:.78rem;border:solid #fff;border-width:0 3px 3px 0;border-radius:1px;transform:rotate(42deg)}
+.keep:has(input:focus-visible) .paper{outline:3px solid var(--pen);outline-offset:3px}
+.avoid li{position:relative;padding:.65rem 0 .65rem 2rem;border-bottom:1px solid rgba(46,58,73,.16)}
+.avoid li::before,.avoid li::after{content:"";position:absolute;left:.15rem;top:1.3rem;width:1.05rem;height:3px;border-radius:2px;background:var(--navy2);transform:rotate(45deg)}
+.avoid li::after{transform:rotate(-45deg)}
+
+/* appendix */
+#appendix{margin-top:3.2rem}
+#appendix > p{margin-top:.5rem}
+#appendix details{margin-top:0;border-top:2px solid rgba(46,58,73,.22)}
+#appendix details:first-of-type{margin-top:1.1rem}
+#appendix details:last-of-type{border-bottom:2px solid rgba(46,58,73,.22)}
+.ap{padding:0 0 1.3rem;font-size:.95rem;line-height:1.55}
+.ap p{margin-top:.7rem}
+.ap ul{margin-top:.4rem}
+.ap li{padding:.35rem 0 .35rem 1.05rem;position:relative}
+.ap li::before{content:"";position:absolute;left:0;top:1rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--navy2)}
+.ap ol.corr{counter-reset:c}
+.ap ol.corr li{counter-increment:c;padding-left:2rem}
+.ap ol.corr li::before{content:counter(c);background:none;width:auto;height:auto;top:.35rem;font-weight:800;color:var(--navy)}
+
+@media (max-width:360px){
+  .wrap{padding:0 1rem}
+  .desk{padding-left:.45rem;padding-right:.45rem}
+  .tabs{padding:0 .25rem;gap:.25rem}
+  .tab,.st{font-size:.88rem;letter-spacing:-.01em;padding-left:.1rem;padding-right:.1rem}
+  .tab,.st span{white-space:nowrap}
+  .sortrow{gap:.3rem}
+  .sheet{padding-left:.8rem;padding-right:.8rem}
+  .pairnotes{grid-template-columns:1fr}
+  #bar .in{gap:1.7rem;padding:0 1rem}
+}
+
+/* plain main path: how to read, tags, folds for checkers */
+.lead + p{margin-top:.85rem}
+.howto{margin-top:1.5rem}
+.howto li{position:relative;padding:.32rem 0 .32rem 1.05rem;font-size:.93rem;line-height:1.5;color:var(--note2)}
+.howto li::before{content:"";position:absolute;left:0;top:.98rem;width:.4rem;height:.4rem;border-radius:50%;background:var(--note2)}
+.tag{margin-top:.4rem;font-size:.9rem;line-height:1.45}
+.find{margin-top:.6rem}
+.deskfold{margin:1.1rem .3rem 0}
+.parts .deskfold{margin:1.3rem 0 0}
+.record dd span{display:block}
+.record dd span + span{margin-top:.25rem}
+
+/* the six words at the end of the minutes */
+.recap{width:100%;margin-top:1.4rem;border-collapse:collapse;color:var(--navy);font-size:.97rem}
+.recap th{text-align:left;font-weight:500;color:var(--note2);font-size:.9rem;padding:0 0 .4rem;border-bottom:2px solid var(--navy2)}
+.recap td{padding:.42rem .4rem .42rem 0;border-bottom:1px solid rgba(46,58,73,.16);vertical-align:top}
+.recap td:first-child{font-weight:800;width:44%}
+.recap .srcrow td{border-bottom:0;padding:.25rem 0 .75rem;color:var(--note2);font-weight:500}
+.recap .srcrow:last-child td{padding-bottom:0}
+.recap .sw{display:inline-block;width:.72rem;height:.72rem;margin-right:.45rem;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--navy2)}
+.answer p + p{margin-top:.55rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#item1">Skip to item 1</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="bird" viewBox="0 0 72 56" overflow="visible">
+    <path class="f-sand2" d="M23 29 L2 21 L5.5 33.5 L22 38 Z"/>
+    <path class="f-sand" d="M20.5 27 C22.5 17.5 34 13 44 15.5 C43.5 10 48 7.5 52.5 8 C58.5 8.6 62.6 13 62 18.6 C61.6 22.8 59.6 25.4 57 27 C58 33.6 55 40.4 49 44.2 C42 48.4 31 47.6 25.4 42.6 C21 38.6 19.6 32.6 20.5 27 Z"/>
+    <path class="f-paper" d="M52.5 28.5 C56.4 31.5 56 38 50.6 42.4 C45.5 46.2 37.6 46.4 32.4 44 C40.6 42.6 48.6 37.4 52.5 28.5 Z"/>
+    <path class="f-sand2" d="M26.5 28.5 C32.5 22.5 44 24.5 47.5 32.5 C41.5 38.5 30.5 37.5 26.5 28.5 Z"/>
+    <path class="ln" d="M21.4 25.4 C26 18 34.4 14.4 43.6 15 C43 10 47.6 7.4 52.6 7.8 C58.4 8.2 62.6 12.6 62.2 18.4 C62 22.6 59.8 25.6 57.4 27.2 C58.2 33.4 55.2 40.4 49.2 44.4 C42 48.6 31 48 25.2 42.8 C23 40.6 21.6 38.2 21.2 36.2"/>
+    <path class="ln" d="M23 28.6 L2 20.6 L5.4 33.8 L21.6 38.2"/>
+    <path class="ln" d="M27.4 29 C33.4 23.4 43.6 25.2 47 32.6"/>
+    <path class="f-navy" d="M61.6 15.6 L70.6 19 L61.2 22.2 Z"/>
+    <circle class="f-navy" cx="54.6" cy="16.4" r="2.1"/>
+    <path class="ln" d="M34.6 46.8 L33.8 54 M42.4 46.6 L43.2 54"/>
+  </symbol>
+  <symbol id="house" viewBox="0 12 360 240" overflow="visible">
+    <path class="f-paper" d="M25 96 L335 98 L333.5 240 L27 239 Z"/>
+    <path class="f-sand2" d="M44 198 L70 197 L71 240 L45 240 Z"/>
+    <circle class="f-navy" cx="64.5" cy="220" r="1.7"/>
+    <path class="f-navy" d="M4 100 L180 22 L356 101 L181 95.5 Z"/>
+    <circle class="f-calm" cx="181" cy="65" r="9.5"/>
+    <path class="ln" d="M26.4 100 C26 150 28 200 27.4 239.4 M334.2 101 C334.6 150 332.8 200 333.6 240"/>
+    <path class="ln" d="M27 168 C110 166.4 240 169.6 334 167.4"/>
+    <path class="ln" d="M4 240.6 C80 238 150 242.6 210 240 S310 239 356 241.6"/>
+    <path class="ln" d="M44.4 240 L44 198.6 L70.4 197.4 L71 240"/>
+  </symbol>
+  <symbol id="fly" viewBox="0 0 44 36" overflow="visible">
+    <path class="f-red" d="M21 17 C15 5 4 2.5 3 10.5 C2.4 17 12 19.5 21 17 Z"/>
+    <path class="f-red" d="M23 17 C29.5 4.5 40.5 3 41 11 C41.4 17.5 31.5 19.5 23 17 Z"/>
+    <path class="f-red" d="M21 18.5 C14 20 8.5 23.5 10.5 28.5 C12.5 33 19 27.5 21 19 Z"/>
+    <path class="f-red" d="M23 18.5 C30 20.5 35 24 33 28.6 C30.8 33 25 27 23 19 Z"/>
+    <path class="ln" d="M22 12.5 L22.1 25.5"/>
+    <path class="ln" d="M22 12.5 C20 8.5 18.5 7 16.8 6 M22 12.5 C24 8.2 25.8 7 27.6 6.2"/>
+  </symbol>
+</svg>
+
+<header id="cover" class="wrap" data-where="7 items, about 20 min">
+  <h1>A meeting that ends with a decision</h1>
+  <p class="topic">Twenty minutes on conflict in teams and the leader’s part in it</p>
+
+  <figure class="scene">
+    <svg viewBox="0 12 360 240" role="img" aria-labelledby="pic-cover">
+      <title id="pic-cover">A house with two floors under one roof. Five birds sit together on the upper floor. Two birds sit at the other end of the lower floor.</title>
+      <use href="#house" x="0" y="12" width="360" height="240"/>
+      <g transform="translate(30,126) rotate(-2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(82,126) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(196,126) scale(-1,1) rotate(-1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(250,126) scale(-1,1) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(304,126) scale(-1,1) rotate(-2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(212,198) rotate(1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(330,198) scale(-1,1) rotate(1)"><use href="#bird" width="56" height="43.56"/></g>
+    </svg>
+    <figcaption>Two floors under one roof: one department, two groups.</figcaption>
+  </figure>
+
+  <p class="lead">We are three master’s students at a university in Austria. For a course on leadership we studied one case: two departments were put into one, and now they fight. This page is what we learned from it.</p>
+  <p>It is built as a meeting with seven points, called items. It takes about 20 minutes and ends with a decision. In our case that last part stopped happening.</p>
+
+  <div class="goalbox">
+    <p class="goal">After 20 minutes you can</p>
+    <ul class="goal3">
+      <li><span>tell which kind of conflict a team is having,</span> <a href="#item2">item 2</a></li>
+      <li><span>say what part its leader plays in it,</span> <a href="#item3">item 3</a></li>
+      <li><span>and choose a first move that fits.</span> <a href="#item6">item 6</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="band" data-where="7 items, about 20 min" aria-labelledby="agendahead">
+  <div class="wrap">
+    <div class="paper agenda">
+      <h2 id="agendahead">Agenda</h2>
+      <ol>
+        <li><span class="n">1</span><span>Left over from last time</span></li>
+        <li><span class="n">2</span><span>What is it about?</span></li>
+        <li><span class="n">3</span><span>Who is in it?</span></li>
+        <li><span class="n">4</span><span>One case, three sheets</span></li>
+        <li><span class="n">5</span><span>Your turn</span></li>
+        <li><span class="n">6</span><span>Your own case</span></li>
+        <li><span class="n">7</span><span>Decision, and what to avoid</span></li>
+      </ol>
+    </div>
+    <ul class="howto">
+      <li>Meeting notes are called minutes. Yours write themselves as you answer. They stay on this device.</li>
+      <li>Numbers in brackets, like (p. 360), are pages in the research we used. They are for checking. You can ignore them.</li>
+      <li>“Our reading” marks what we concluded ourselves.</li>
+      <li>A plus sign opens the sources and details behind a statement.</li>
+      <li>The butterfly is the decision. It lands when you sign the minutes.</li>
+    </ul>
+    <a class="btn" href="#item1">Open the meeting</a>
+  </div>
+</section>
+
+<main>
+
+<section class="item wrap" id="item1" data-where="Item 1 of 7, about 19 min left" aria-labelledby="h1a">
+  <div class="itemhead"><span class="n" aria-hidden="true">1</span><h2 id="h1a"><span class="vh">Item 1: </span>Left over from last time</h2><span class="t">2 min</span></div>
+
+  <figure class="scene">
+    <p class="bubble empty" id="bubble" aria-hidden="true">What was said?</p>
+    <svg id="wire" viewBox="0 0 360 100" role="img" aria-labelledby="pic-wire">
+      <title id="pic-wire">Four birds on one wire, like a group that works together.</title>
+      <path class="ln" d="M-6 78 C80 86.5 250 88.5 366 76"/>
+      <g transform="translate(22,39.5) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(80,41.8) rotate(-2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(196,43) scale(-1,1) rotate(-1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g class="near" transform="translate(254,43) scale(-1,1) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g class="far" transform="translate(296,38) rotate(-3)"><use href="#bird" width="56" height="43.56"/></g>
+    </svg>
+  </figure>
+
+  <p>Every meeting starts with what was left over from last time. Ours starts with something of yours.</p>
+  <p>Think of the last time a group you worked in got tense. At work, at university, in a club.</p>
+
+  <fieldset class="choices" id="q1">
+    <legend>Which sentence comes closest to what was said? Tap one.</legend>
+    <label class="choice"><input type="radio" name="q1" value="A"><span class="dot"></span><span>“That is not good enough to hand in.”</span></label>
+    <label class="choice"><input type="radio" name="q1" value="B"><span class="dot"></span><span>“Who said you get to decide that?”</span></label>
+    <label class="choice"><input type="radio" name="q1" value="C"><span class="dot"></span><span>“It is always the same with you.”</span></label>
+    <label class="choice"><input type="radio" name="q1" value="D"><span class="dot"></span><span>Nobody said anything. Someone just stopped answering.</span></label>
+  </fieldset>
+  <p class="note" id="skip1">Nothing fits, or you would rather not say? Just go on. Your minutes will say “no entry”, and that is fine.</p>
+  <div class="answer" id="a1" aria-live="polite"></div>
+
+  <a class="btn" href="#item2">Go to item 2</a>
+</section>
+
+<section class="item wrap" id="item2" data-where="Item 2 of 7, about 17 min left" aria-labelledby="h2a">
+  <div class="itemhead"><span class="n" aria-hidden="true">2</span><h2 id="h2a"><span class="vh">Item 2: </span>What is it about?</h2><span class="t">3 min</span></div>
+  <p>People say “we have a conflict in the team” as if there were only one kind. Researchers who put 116 studies together keep three kinds apart <span class="src long">(de Wit et al., 2012, p. 360)</span>. The three act differently. So first find out which one you are looking at.</p>
+  <p>We gave each kind a plain name and a sheet. Tap a tab to bring its sheet to the front.</p>
+
+  <div class="desk stack" id="stack">
+    <div class="tabs" id="tabs" role="tablist" aria-label="The three sheets" hidden>
+      <button class="tab standard" type="button" role="tab" id="tab-standard" data-sheet="standard" aria-controls="sheet-standard" aria-selected="true">Standard</button>
+      <button class="tab authority" type="button" role="tab" id="tab-authority" data-sheet="authority" aria-controls="sheet-authority" aria-selected="false" tabindex="-1">Authority</button>
+      <button class="tab each" type="button" role="tab" id="tab-each" data-sheet="each" aria-controls="sheet-each" aria-selected="false" tabindex="-1">Each other</button>
+    </div>
+    <div class="pile" id="pile" data-front="standard">
+      <article class="sheet standard" id="sheet-standard" aria-labelledby="s1">
+        <h3 id="s1">Standard</h3>
+        <p class="what">An argument about the work itself: what it should achieve and how good it has to be.</p>
+        <p class="tag">Researchers call it task conflict <span class="src">(p. 360)</span>.</p>
+        <p class="find">Across all studies it goes with neither better nor worse team results <span class="src">(p. 368)</span>. But it does go with less trust <span class="src">(p. 367)</span>.</p>
+        <div class="goes">
+          <p class="goes-h">It goes with less of:</p>
+          <ul class="bars">
+            <li><span class="bl">Team results: no link</span><span class="bv"><span class="src">(p. 368)</span></span><span class="bt"><i style="width:1%"></i></span></li>
+            <li><span class="bl">Trust</span><span class="bv"><span class="src">(p. 367)</span></span><span class="bt"><i style="width:45%"></i></span></li>
+            <li><span class="bl">Satisfaction</span><span class="bv"><span class="src">(p. 367)</span></span><span class="bt"><i style="width:24%"></i></span></li>
+          </ul>
+        </div>
+        <details>
+          <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+          <ul>
+            <li>The paper calls it task conflict: disagreement about the content and outcomes of the task <span class="src">(p. 360)</span>. “How good it has to be” is our reading of outcomes.</li>
+            <li>Across all studies it goes with neither lower nor higher performance <span class="src">(p. 368)</span>.</li>
+            <li>Under some conditions it goes with better performance <span class="src">(p. 375)</span>.</li>
+            <li>It is not free. It goes with less trust and less satisfaction in the team <span class="src">(p. 367)</span>.</li>
+            <li>The figures behind the bars: performance −0.01 <span class="src">(k = 95, p. 368)</span>, trust −0.45 <span class="src">(k = 16, p. 367)</span>, satisfaction −0.24 <span class="src">(k = 26, p. 367)</span>.</li>
+            <li>The figures are corrected correlations across all studies, from Tables 2 and 3 of the paper. A full bar would be a correlation of 1.00. k is the number of results (effect sizes) behind a figure.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="sheet authority" id="sheet-authority" aria-labelledby="s2">
+        <h3 id="s2">Authority</h3>
+        <p class="what">An argument about how the work is organised: who does what, and who decides.</p>
+        <p class="tag">Researchers call it process conflict <span class="src">(p. 360)</span>.</p>
+        <p class="find">It goes with worse team results <span class="src">(p. 368)</span> and with less trust and satisfaction <span class="src">(p. 367)</span>. Nothing the researchers tested changed its link with results <span class="src">(p. 371)</span>.</p>
+        <div class="goes">
+          <p class="goes-h">It goes with less of:</p>
+          <ul class="bars">
+            <li><span class="bl">Team results</span><span class="bv"><span class="src">(p. 368)</span></span><span class="bt"><i style="width:15%"></i></span></li>
+            <li><span class="bl">Trust</span><span class="bv"><span class="src">(p. 367)</span></span><span class="bt"><i style="width:59%"></i></span></li>
+            <li><span class="bl">Satisfaction</span><span class="bv"><span class="src">(p. 367)</span></span><span class="bt"><i style="width:61%"></i></span></li>
+          </ul>
+        </div>
+        <details>
+          <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+          <ul>
+            <li>The paper calls it process conflict: disagreement about the logistics of the work, such as the delegation of tasks and responsibilities <span class="src">(p. 360)</span>. “Who decides” is our reading of that.</li>
+            <li>It goes with lower performance <span class="src">(p. 368)</span>. None of the conditions the authors tested changed that <span class="src">(p. 371)</span>.</li>
+            <li>It also goes with less trust, satisfaction and commitment <span class="src">(p. 367)</span>. The authors conclude that it seems to be “uniformly negative” for group outcomes <span class="src">(p. 374)</span>.</li>
+            <li>Their explanation: who gets which task or role also says who is thought capable and respected. So it can turn personal <span class="src">(pp. 362-363)</span>.</li>
+            <li>The figures behind the bars: performance −0.15 <span class="src">(k = 24, p. 368)</span>, trust −0.59 <span class="src">(k = 7, p. 367)</span>, satisfaction −0.61 <span class="src">(k = 10, p. 367)</span>.</li>
+            <li>The figures are corrected correlations across all studies, from Tables 2 and 3 of the paper. A full bar would be a correlation of 1.00. k is the number of results (effect sizes) behind a figure.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="sheet each" id="sheet-each" aria-labelledby="s3">
+        <h3 id="s3">Each other</h3>
+        <p class="what">An argument about each other, and no longer about the work.</p>
+        <p class="tag">Researchers call it relationship conflict <span class="src">(p. 360)</span>.</p>
+        <p class="find">It goes with worse team results <span class="src">(p. 368)</span> and with less trust and satisfaction <span class="src">(p. 367)</span>.</p>
+        <div class="goes">
+          <p class="goes-h">It goes with less of:</p>
+          <ul class="bars">
+            <li><span class="bl">Team results</span><span class="bv"><span class="src">(p. 368)</span></span><span class="bt"><i style="width:16%"></i></span></li>
+            <li><span class="bl">Trust</span><span class="bv"><span class="src">(p. 367)</span></span><span class="bt"><i style="width:53%"></i></span></li>
+            <li><span class="bl">Satisfaction</span><span class="bv"><span class="src">(p. 367)</span></span><span class="bt"><i style="width:54%"></i></span></li>
+          </ul>
+        </div>
+        <details>
+          <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+          <ul>
+            <li>The paper calls it relationship conflict: disagreement about interpersonal issues, such as differences in personality or in norms and values <span class="src">(p. 360)</span>.</li>
+            <li>It goes with lower performance <span class="src">(p. 368)</span> and with less trust, satisfaction and commitment <span class="src">(p. 367)</span>.</li>
+            <li>The explanation: it makes people anxious and hostile, and time goes into each other and not into the work <span class="src">(p. 362)</span>.</li>
+            <li>The figures behind the bars: performance −0.16 <span class="src">(k = 80, p. 368)</span>, trust −0.53 <span class="src">(k = 16, p. 367)</span>, satisfaction −0.54 <span class="src">(k = 26, p. 367)</span>.</li>
+            <li>The figures are corrected correlations across all studies, from Tables 2 and 3 of the paper. A full bar would be a correlation of 1.00. k is the number of results (effect sizes) behind a figure.</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+    <p class="desknote">A longer bar means a closer link. “Goes with” means the two are found together. It does not prove that one causes the other.</p>
+  </div>
+
+  <div class="desk both">
+    <svg viewBox="0 0 200 96" role="img" aria-labelledby="pic-clip">
+      <title id="pic-clip">The three sheets, held together by one clip.</title>
+      <g transform="rotate(-10 100 52)"><path d="M58 16 L118 15 L119 86 L59 87 Z" fill="#F8E190"/><path class="ln" d="M58 16 L118 15 L119 86 L59 87 Z"/></g>
+      <g transform="rotate(1 100 52)"><path d="M70 14 L130 15 L129 86 L71 85 Z" fill="#A8C89B"/><path class="ln" d="M70 14 L130 15 L129 86 L71 85 Z"/></g>
+      <g transform="rotate(11 100 52)"><path d="M82 16 L142 15 L143 86 L83 87 Z" fill="#E4806A"/><path class="ln" d="M82 16 L142 15 L143 86 L83 87 Z"/></g>
+      <path class="ln" d="M98 32 L98 9 C98 2 109 2 109 9 L109 38 C109 44 101.5 44 101.5 38 L101.5 15"/>
+    </svg>
+    <p class="bothhead"><strong>Two things are true for all three sheets.</strong></p>
+    <p class="paper slip">All three go with less trust and less satisfaction. These links are closer than the links with team results <span class="src">(pp. 367, 372)</span>. <span class="ours">Our reading: look at the people, not only at the results.</span></p>
+    <p class="paper slip">They tend to come together. Teams that report more of one kind also report more of the others <span class="src">(pp. 367, 372)</span>.</p>
+    <details class="deskfold">
+      <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+      <ul>
+        <li>The full statement: all three go with less trust, satisfaction and commitment, and more strongly so than with lower performance <span class="src">(pp. 367, 372)</span>.</li>
+        <li>In studies where arguments about the standard and about each other were closely tied, the one about the standard went with lower satisfaction and lower performance <span class="src">(pp. 368-369)</span>.</li>
+        <li>A limit the authors name themselves: this compares studies with each other. It does not show what happens inside one single team <span class="src">(p. 374)</span>.</li>
+      </ul>
+    </details>
+  </div>
+
+  <fieldset class="sort" id="q2">
+    <legend>Back to your sentence from item 1</legend>
+    <p class="q" id="q2text"></p>
+    <div class="sortrow">
+      <label class="st standard"><input type="radio" name="q2" value="standard"><span>Standard</span></label>
+      <label class="st authority"><input type="radio" name="q2" value="authority"><span>Authority</span></label>
+      <label class="st each"><input type="radio" name="q2" value="each"><span>Each other</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="a2" aria-live="polite"></div>
+
+  <a class="btn" href="#item3">Go to item 3</a>
+</section>
+
+<section class="item wrap" id="item3" data-where="Item 3 of 7, about 14 min left" aria-labelledby="h3a">
+  <div class="itemhead"><span class="n" aria-hidden="true">3</span><h2 id="h3a"><span class="vh">Item 3: </span>Who is in it?</h2><span class="t">3 min</span></div>
+  <p>Now we look at the leader. Researchers went through the studies on what leaders do when their team is in conflict <span class="src long">(Zhao et al., 2019, p. 112)</span>. They sort it into three parts <span class="src">(p. 113)</span>. In the drawings the leader is the bird on the post.</p>
+
+  <figure class="scene parts">
+    <div class="part">
+      <svg viewBox="0 -24 300 122" role="img" aria-labelledby="pic-p1">
+        <title id="pic-p1">The leader sits on the post and looks the other way. On the wire two birds have turned their backs on each other.</title>
+        <path class="ln" d="M40 98 L40.6 30 M32 30.4 L48.4 29.6"/>
+        <path class="ln" d="M40 63 C120 67 220 65 306 60"/>
+        <g transform="translate(70,-15) scale(-1,1) rotate(1)"><use href="#bird" width="60" height="46.67"/></g>
+        <g transform="translate(196,19.6) scale(-1,1) rotate(-2)"><use href="#bird" width="60" height="46.67"/></g>
+        <g transform="translate(204,19) rotate(-2)"><use href="#bird" width="60" height="46.67"/></g>
+      </svg>
+      <h3>Starts it</h3>
+      <p class="tag">In the research: instigation <span class="src">(p. 113)</span></p>
+      <p>A leader can start a conflict on purpose, to help the team or to harm it <span class="src">(p. 121)</span>. It also happens without meaning to <span class="src">(p. 115)</span>. Then the leader often does not notice having started it <span class="src">(p. 121)</span>.</p>
+    </div>
+    <div class="part">
+      <svg viewBox="0 -24 300 122" role="img" aria-labelledby="pic-p2">
+        <title id="pic-p2">The post is empty. The leader has hopped down onto the wire and sits beak to beak with one bird. A third bird looks on.</title>
+        <path class="ln" d="M40 98 L40.6 30 M32 30.4 L48.4 29.6"/>
+        <path class="ln" d="M40 63 C120 67 220 65 306 60"/>
+        <path class="ln dash" d="M47 23 C80 -18 150 -18 184 6"/>
+        <g transform="translate(96,19.6) rotate(1)"><use href="#bird" width="60" height="46.67"/></g>
+        <g transform="translate(218,19.4) scale(-1,1) rotate(1)"><use href="#bird" width="60" height="46.67"/></g>
+        <g transform="translate(294,18) scale(-1,1) rotate(-2)"><use href="#bird" width="60" height="46.67"/></g>
+      </svg>
+      <h3>Is in it</h3>
+      <p class="tag">In the research: engagement <span class="src">(p. 113)</span></p>
+      <p>The leader can take a side. The leader can be pulled in by the others. Or the leader can stay out on purpose and watch <span class="src">(pp. 123-124)</span>.</p>
+    </div>
+    <div class="part">
+      <svg viewBox="0 -24 300 122" role="img" aria-labelledby="pic-p3">
+        <title id="pic-p3">The leader is back on the post and faces the two birds on the wire. Both look at the leader.</title>
+        <path class="ln" d="M40 98 L40.6 30 M32 30.4 L48.4 29.6"/>
+        <path class="ln" d="M40 63 C120 67 220 65 306 60"/>
+        <g transform="translate(10,-15) rotate(-1)"><use href="#bird" width="60" height="46.67"/></g>
+        <g transform="translate(214,19.4) scale(-1,1) rotate(1)"><use href="#bird" width="60" height="46.67"/></g>
+        <g transform="translate(282,18.4) scale(-1,1) rotate(-2)"><use href="#bird" width="60" height="46.67"/></g>
+      </svg>
+      <h3>Handles it</h3>
+      <p class="tag">In the research: management <span class="src">(p. 113)</span></p>
+      <p>Forcing a result does harm. So does avoiding the problem <span class="src">(p. 127)</span>. Solving it together worked best in several studies <span class="src">(p. 126)</span>. But no single way fits every conflict <span class="src">(pp. 127-128)</span>.</p>
+    </div>
+    <details class="deskfold">
+      <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+      <ul>
+        <li>The review is about the formal, appointed leader of a group <span class="src">(p. 112)</span>. The three parts are the frame that orders the review, not a result of it <span class="src">(p. 113)</span>.</li>
+        <li>The paper’s words: instigation is behaviour that starts a disagreement, engagement is behaviour that shows the leader takes part in it, management is behaviour that regulates it <span class="src">(p. 113)</span>.</li>
+        <li>Without meaning to: through differences in background between leader and members, through values, and through who gets which resources <span class="src">(p. 115)</span>. Such conflicts are hard to handle, because the leaders are “often unaware of the controversy they have created” <span class="src">(p. 121)</span>.</li>
+        <li>The paper calls the leader who stays out on purpose a strategic observer <span class="src">(pp. 123-124)</span>. On handling: leaders have to adapt and combine styles <span class="src">(pp. 127-128)</span>.</li>
+        <li>A limit: most studies look at one of the three parts at one moment. How leaders move from one part to the next is hardly studied <span class="src">(pp. 131, 136)</span>.</li>
+      </ul>
+    </details>
+  </figure>
+
+  <fieldset class="choices" id="q3">
+    <legend>Back to your group from item 1. Who could have ended the argument? Tap one.</legend>
+    <label class="choice"><input type="radio" name="q3" value="in"><span class="dot"></span><span>One of us was in charge.</span></label>
+    <label class="choice"><input type="radio" name="q3" value="out"><span class="dot"></span><span>Someone outside the group.</span></label>
+    <label class="choice"><input type="radio" name="q3" value="none"><span class="dot"></span><span>Nobody.</span></label>
+  </fieldset>
+  <div class="answer" id="a3" aria-live="polite"></div>
+
+  <div class="desk fit">
+    <p class="bothhead"><strong>Two questions, one aim</strong></p>
+    <div class="pairnotes">
+      <p class="paper"><b>What is it about?</b>Item 2 shows the three kinds and what each goes with. It cannot show what a leader does: none appears there <span class="src long">(de Wit et al., 2012, pp. 361, 374)</span>.</p>
+      <p class="paper"><b>Who is in it?</b>This item shows what a leader does. It cannot show what each kind goes with: it takes them as given <span class="src long">(Zhao et al., 2019, p. 115)</span>.</p>
+    </div>
+    <p class="fitaim">So you need both. And the aim is not a team without conflict. Not all conflict is bad <span class="src long">(Zhao et al., 2019, p. 129)</span>. An argument about the standard is not necessarily harmful. Teams should be better off without the other two kinds <span class="src long">(de Wit et al., 2012, p. 375)</span>. <b class="mk">Our reading:</b> the sheets tell a leader what to protect and what to stop.</p>
+    <details class="deskfold">
+      <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+      <ul>
+        <li>The first question comes from de Wit et al. (2012). They test how the three kinds relate to group outcomes, with the setting and the method of the studies as conditions <span class="src">(p. 361)</span>. No leader appears in the paper. We searched its text: the word leader stands only in the list of references, and the word supervisor not at all. How a conflict is handled could not be tested, because too few studies exist <span class="src">(p. 374)</span>.</li>
+        <li>The second question comes from Zhao et al. (2019). They take the three kinds from earlier research and review what leaders do around them <span class="src">(p. 115)</span>.</li>
+        <li>Most leader research asks how to remove conflict, although not all conflict is negative <span class="src long">(Zhao et al., 2019, p. 129)</span>.</li>
+        <li>Groups should be better off without conflict about authority and about each other, while an argument about the standard is not necessarily disruptive <span class="src long">(de Wit et al., 2012, p. 375)</span>.</li>
+      </ul>
+    </details>
+  </div>
+
+  <a class="btn" href="#item4">Go to item 4</a>
+</section>
+
+<section class="item wrap" id="item4" data-where="Item 4 of 7, about 11 min left" aria-labelledby="h4a">
+  <div class="itemhead"><span class="n" aria-hidden="true">4</span><h2 id="h4a"><span class="vh">Item 4: </span>One case, three sheets</h2><span class="t">3 min</span></div>
+
+  <figure class="scene">
+    <svg viewBox="0 12 360 240" role="img" aria-labelledby="pic-case">
+      <title id="pic-case">The house from the start. Now the five birds upstairs and the two birds downstairs look away from each other.</title>
+      <use href="#house" x="0" y="12" width="360" height="240"/>
+      <g transform="translate(86,126) scale(-1,1) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(138,126) scale(-1,1) rotate(-2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(190,126) scale(-1,1) rotate(1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(242,126) scale(-1,1) rotate(-1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(294,126) scale(-1,1) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(214,198) rotate(-1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(270,198) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+    </svg>
+    <figcaption>Our case, in our own words. “(case)” marks a fact from the case text of our course.</figcaption>
+  </figure>
+
+  <p>A company builds control systems for factories. It puts two departments into one. About twenty engineers work there, most of them for more than ten years. Eight software developers are new. Most of them came from start-ups and agencies. Eighteen months later the two groups still sit on different floors. And nobody has said who decides when they disagree.</p>
+  <p>Then a new software version, called a release, has to be taken back because of an error. We take it through the six steps you will use at item 6.</p>
+
+  <ol class="steps" id="steps4">
+    <li class="step" data-step="1">
+      <h3><span class="sn" aria-hidden="true">1</span>Is this inside one team?</h3>
+      <div class="sbody"><p>Yes. One department for eighteen months <span class="src">(case)</span>.</p></div>
+    </li>
+    <li class="step" data-step="2">
+      <h3><span class="sn" aria-hidden="true">2</span>One thing that happened</h3>
+      <div class="sbody"><p>Within hours each group blames the other. In the canteen people say “the cowboys” and “the museum” <span class="src">(case)</span>.</p></div>
+    </li>
+    <li class="step" data-step="3">
+      <h3><span class="sn" aria-hidden="true">3</span>What is it about?</h3>
+      <div class="sbody">
+        <fieldset class="sort inl" id="q4">
+          <legend>Your guess first: which sheet lies on top? Tap one.</legend>
+          <div class="sortrow">
+            <label class="st standard"><input type="radio" name="q4" value="standard"><span>Standard</span></label>
+            <label class="st authority"><input type="radio" name="q4" value="authority"><span>Authority</span></label>
+            <label class="st each"><input type="radio" name="q4" value="each"><span>Each other</span></label>
+          </div>
+        </fieldset>
+        <p id="a4" aria-live="polite"></p>
+        <p id="top4">On top lies “each other”. Blame and labels like these are about the other group as people, not about the work <span class="src long">(de Wit et al., 2012, p. 360)</span>.</p>
+      </div>
+    </li>
+    <li class="step" data-step="4">
+      <h3><span class="sn" aria-hidden="true">4</span>Is there another sheet under it?</h3>
+      <div class="sbody">
+        <p>Yes, two.</p>
+        <div class="layers" id="layers">
+          <div class="layer each"><b>Each other</b><span>Blame within hours, two labels</span></div>
+          <div class="layer authority"><b>Authority</b><span>Whose yes counts for a release?</span></div>
+          <div class="layer standard"><b>Standard</b><span>How much testing is enough?</span></div>
+        </div>
+        <p>Under it lies authority. Two coaches plan the work. The leader of the engineers approves technical changes. Nobody has said who decides <span class="src">(case)</span>. Under that lies standard: how much testing a release needs <span class="src">(case)</span>.</p>
+        <p><b class="mk">Our reading:</b> all three are there at once, in layers. The useful one lies at the bottom.</p>
+      </div>
+    </li>
+    <li class="step" data-step="5">
+      <h3><span class="sn" aria-hidden="true">5</span>The leader’s part</h3>
+      <div class="sbody">
+        <p><b class="mk">Our reading:</b> the head of the department could decide it. He reports to the board, the company’s top managers <span class="src">(case)</span>.</p>
+        <p>What started it? A decision that was never taken. Leaders can start a conflict without noticing <span class="src long">(Zhao et al., 2019, p. 121)</span>. <b class="mk">Our reading:</b> leaving a decision open is such a start.</p>
+        <p>What does he do? He sends single people to talks with an outside coach <span class="src">(case)</span>. <b class="mk">Our reading:</b> on the open question he stays out.</p>
+      </div>
+    </li>
+    <li class="step" data-step="6">
+      <h3><span class="sn" aria-hidden="true">6</span>First move</h3>
+      <div class="sbody">
+        <p><b class="mk">Our reading:</b> authority first. Decide who decides, and put it on one page.</p>
+        <p>The research points the same way. Nothing the researchers tested changed the link between this kind of conflict and worse team results <span class="src long">(de Wit et al., 2012, p. 371)</span>.</p>
+      </div>
+    </li>
+  </ol>
+  <button class="btn" type="button" id="next4" hidden>Show step 3</button>
+
+  <details class="plainfold">
+    <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+    <ul>
+      <li>The case text is teaching material of our course. In it the head of the department is called Steiner, the coaches are agile coaches who run sprint planning, and the leader of the engineers is the group leader of the engineering department.</li>
+      <li>No source states a fixed order of the three kinds. The layers are our reading of this case.</li>
+      <li>One study advises settling this kind of conflict quickly <span class="src long">(Jehn, 1997, p. 554)</span>. The advice comes from one field study. The author writes that it needs confirmation in other settings <span class="src">(p. 554)</span>. You meet it again at item 6.</li>
+    </ul>
+  </details>
+
+  <a class="btn plain" href="#item5" id="go5">Go to item 5</a>
+</section>
+
+<section class="item wrap" id="item5" data-where="Item 5 of 7, about 8 min left" aria-labelledby="h5a">
+  <div class="itemhead"><span class="n" aria-hidden="true">5</span><h2 id="h5a"><span class="vh">Item 5: </span>Your turn</h2><span class="t">3.5 min</span></div>
+  <p>First a quick round. Three sentences from a meeting. Tap the sheet where each one belongs.</p>
+
+  <fieldset class="sort qk" id="k1">
+    <legend class="said">“Two test runs are not enough for a release like this.”</legend>
+    <div class="sortrow">
+      <label class="st standard"><input type="radio" name="k1" value="standard"><span>Standard</span></label>
+      <label class="st authority"><input type="radio" name="k1" value="authority"><span>Authority</span></label>
+      <label class="st each"><input type="radio" name="k1" value="each"><span>Each other</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="ak1" aria-live="polite"></div>
+
+  <fieldset class="sort qk" id="k2">
+    <legend class="said">“Since when does your team approve our releases?”</legend>
+    <div class="sortrow">
+      <label class="st standard"><input type="radio" name="k2" value="standard"><span>Standard</span></label>
+      <label class="st authority"><input type="radio" name="k2" value="authority"><span>Authority</span></label>
+      <label class="st each"><input type="radio" name="k2" value="each"><span>Each other</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="ak2" aria-live="polite"></div>
+
+  <fieldset class="sort qk" id="k3">
+    <legend class="said">“Typical. You people never listen.”</legend>
+    <div class="sortrow">
+      <label class="st standard"><input type="radio" name="k3" value="standard"><span>Standard</span></label>
+      <label class="st authority"><input type="radio" name="k3" value="authority"><span>Authority</span></label>
+      <label class="st each"><input type="radio" name="k3" value="each"><span>Each other</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="ak3" aria-live="polite"></div>
+
+  <div class="zone">
+    <h3>Now three harder ones</h3>
+    <p>They come from our case. Here we argued among ourselves.</p>
+  </div>
+
+  <fieldset class="sort zq" id="g1">
+    <legend>The developers want to send a release out first and write the documentation later. The engineers say: without documentation it is not finished. Which sheet? Tap one.</legend>
+    <div class="sortrow">
+      <label class="st standard"><input type="radio" name="g1" value="standard"><span>Standard</span></label>
+      <label class="st authority"><input type="radio" name="g1" value="authority"><span>Authority</span></label>
+      <label class="st each"><input type="radio" name="g1" value="each"><span>Each other</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="ag1" aria-live="polite"></div>
+
+  <figure class="scene zq">
+    <svg viewBox="0 0 360 100" role="img" aria-labelledby="pic-away">
+      <title id="pic-away">Three birds sit together on the wire. Two birds sit at the far end.</title>
+      <path class="ln" d="M-6 78 C80 86.5 250 88.5 366 76"/>
+      <g transform="translate(14,39) rotate(2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(70,41.4) rotate(-2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(184,42.8) scale(-1,1) rotate(-1)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(248,41) rotate(-2)"><use href="#bird" width="56" height="43.56"/></g>
+      <g transform="translate(302,38.6) rotate(-3)"><use href="#bird" width="56" height="43.56"/></g>
+    </svg>
+  </figure>
+  <fieldset class="choices" id="g2">
+    <legend>Two engineers have stopped coming to the shared meetings. Which sheet? Tap one.</legend>
+    <div class="pills">
+      <label class="pill standard"><input type="radio" name="g2" value="standard"><span>Standard</span></label>
+      <label class="pill authority"><input type="radio" name="g2" value="authority"><span>Authority</span></label>
+      <label class="pill each"><input type="radio" name="g2" value="each"><span>Each other</span></label>
+      <label class="pill"><input type="radio" name="g2" value="none"><span>None of the three</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="ag2" aria-live="polite"></div>
+
+  <fieldset class="choices zq" id="g3">
+    <legend>The head of the department has not said who decides. He sends single people to talks with a coach. Is he staying out on purpose, or is he avoiding the problem? Tap one.</legend>
+    <div class="pills">
+      <label class="pill"><input type="radio" name="g3" value="observer"><span>Staying out on purpose</span></label>
+      <label class="pill"><input type="radio" name="g3" value="avoider"><span>Avoiding the problem</span></label>
+      <label class="pill"><input type="radio" name="g3" value="open"><span>We cannot tell yet</span></label>
+    </div>
+  </fieldset>
+  <div class="answer" id="ag3" aria-live="polite"></div>
+
+  <details class="plainfold">
+    <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+    <ul>
+      <li>The first harder one is close to the line. Zhao et al. describe conflict about authority more widely, as being about the way things should be done <span class="src">(2019, p. 115)</span>. We follow de Wit et al., who tie it to tasks and responsibilities <span class="src">(2012, p. 360)</span>.</li>
+      <li>Staying away: de Wit et al. count commitment and the wish to leave among the outcomes of conflict <span class="src">(2012, p. 362)</span>. Jehn lists withdrawal from the group among the reactions to conflict <span class="src">(1997, p. 539)</span>. Where groups argued about who should do what, members often wanted to quit or change groups <span class="src long">(Jehn, 1997, p. 548)</span>.</li>
+      <li>Staying out on purpose is the paper’s strategic observer: a leader who fears a backlash or gains from the conflict <span class="src long">(Zhao et al., 2019, pp. 124-125)</span>. Avoiding is a handling style with low concern for oneself and for others <span class="src">(p. 125)</span>. The two differ by intent: self-interest in one case, lack of concern in the other <span class="src">(p. 134)</span>.</li>
+      <li>The review is about the formal leader of the group <span class="src long">(Zhao et al., 2019, p. 112)</span>. Coaches from outside do not appear in it.</li>
+    </ul>
+  </details>
+
+  <a class="btn" href="#item6">Go to item 6</a>
+</section>
+
+<section class="item wrap" id="item6" data-where="Item 6 of 7, about 4 min left" aria-labelledby="h6a">
+  <div class="itemhead"><span class="n" aria-hidden="true">6</span><h2 id="h6a"><span class="vh">Item 6: </span>Your own case</h2><span class="t">3.5 min</span></div>
+  <p>Now your own case: a team you are in, or the group from item 1. Six steps on one sheet.</p>
+
+  <div class="desk tooldesk">
+  <div class="paper tool" id="tool">
+    <fieldset class="tstep" id="t1">
+      <legend><span class="sn" aria-hidden="true">1</span>Is this between people in the same team?</legend>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="t1" value="yes"><span>Yes</span></label>
+        <label class="pill"><input type="radio" name="t1" value="no"><span>No, with someone outside</span></label>
+      </div>
+      <p class="tnote" id="t1n" hidden>The three kinds are about conflict inside one team <span class="src long">(de Wit et al., 2012, p. 360)</span>. The words can still help you. The first move may not fit.</p>
+    </fieldset>
+
+    <div class="tstep" id="t2">
+      <label class="tq" for="mine"><span class="sn" aria-hidden="true">2</span>Write one sentence that was said, or one thing that happened.</label>
+      <textarea class="write" id="mine" rows="3" maxlength="240" placeholder="Write here"></textarea>
+      <p class="tnote">Your text stays on this device and is gone when you close the tab. Please use no names.</p>
+      <button class="linkbtn" type="button" id="usemine">Or take the sentence from item 1</button>
+      <p class="taken" id="taken" hidden></p>
+      <button class="btn small" type="button" id="t2go">Go on</button>
+    </div>
+
+    <fieldset class="tstep sort inl" id="t3">
+      <legend><span class="sn" aria-hidden="true">3</span>What is it about? Tap one.</legend>
+      <div class="sortrow">
+        <label class="st standard"><input type="radio" name="t3" value="standard"><span>Standard</span></label>
+        <label class="st authority"><input type="radio" name="t3" value="authority"><span>Authority</span></label>
+        <label class="st each"><input type="radio" name="t3" value="each"><span>Each other</span></label>
+      </div>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="t3" value="left"><span>Someone left or went quiet</span></label>
+        <label class="pill"><input type="radio" name="t3" value="lack"><span>Nobody disagrees: there is just too much work</span></label>
+      </div>
+      <p class="tnote" id="t3left" hidden>That is a result of conflict, not a kind of it <span class="src long">(de Wit et al., 2012, p. 362; Jehn, 1997, p. 539)</span>. Go one step back. What was said or done before? Change your sentence in step 2. Then choose again.</p>
+      <p class="tnote" id="t3lack" hidden><b class="mk">Our reading:</b> then this is not a conflict inside the team, and these steps end here. They sort arguments. Where something is missing, there is nothing to sort.</p>
+    </fieldset>
+
+    <fieldset class="tstep" id="t4">
+      <legend><span class="sn" aria-hidden="true">4</span>Is another sheet under it? Tick up to two.</legend>
+      <div class="pills">
+        <label class="pill standard" data-s="standard"><input type="checkbox" name="t4" value="standard"><span>Standard</span></label>
+        <label class="pill authority" data-s="authority"><input type="checkbox" name="t4" value="authority"><span>Authority</span></label>
+        <label class="pill each" data-s="each"><input type="checkbox" name="t4" value="each"><span>Each other</span></label>
+      </div>
+      <button class="btn small" type="button" id="t4go">Go on</button>
+    </fieldset>
+
+    <div class="tstep" id="t5">
+      <p class="tq"><span class="sn" aria-hidden="true">5</span>The leader’s part <span class="src long">(Zhao et al., 2019, pp. 113, 121, 123-124)</span></p>
+      <fieldset><legend class="sub">Who could decide it?</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="t5a" value="leader"><span>The team’s leader</span></label>
+          <label class="pill"><input type="radio" name="t5a" value="above"><span>Someone above</span></label>
+          <label class="pill"><input type="radio" name="t5a" value="nobody"><span>Nobody yet</span></label>
+        </div></fieldset>
+      <fieldset><legend class="sub">What started it?</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="t5b" value="taken"><span>A decision</span></label>
+          <label class="pill"><input type="radio" name="t5b" value="open"><span>A decision nobody took</span></label>
+          <label class="pill"><input type="radio" name="t5b" value="other"><span>I do not know</span></label>
+        </div></fieldset>
+      <fieldset><legend class="sub">What does the leader do?</legend>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="t5c" value="party"><span>Takes a side</span></label>
+          <label class="pill"><input type="radio" name="t5c" value="pulled"><span>Was pulled in</span></label>
+          <label class="pill"><input type="radio" name="t5c" value="out"><span>Stays out</span></label>
+          <label class="pill"><input type="radio" name="t5c" value="noone"><span>There is no leader</span></label>
+        </div></fieldset>
+    </div>
+
+    <div class="tstep" id="t6" hidden>
+      <p class="tq"><span class="sn" aria-hidden="true">6</span>Your first move</p>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+  </div>
+
+  <details class="plainfold">
+    <summary><span class="closed">Show where these steps do not fit</span><span class="open">Hide where these steps do not fit</span></summary>
+    <ul>
+      <li>We tried the steps on three other cases of our course. They fit best where a team argues openly and has a leader who can act.</li>
+      <li>They sort arguments. Where the problem is that something is missing, such as a rule or enough time, there is nothing to sort.</li>
+      <li>The three kinds are defined for conflict inside a group <span class="src long">(de Wit et al., 2012, p. 360)</span>. A dispute with a board, a client or another department is outside.</li>
+      <li>The review behind step 5 is about formal, appointed leaders <span class="src long">(Zhao et al., 2019, p. 112)</span>. Where nobody is in charge, the question lands above the team.</li>
+      <li>The steps need something that was said or done. Where people stay silent, go one step back.</li>
+    </ul>
+  </details>
+
+  <a class="btn" href="#item7">Go to item 7</a>
+</section>
+
+<section class="item wrap" id="item7" data-where="Item 7 of 7, about 1 min left" aria-labelledby="h7a">
+  <div class="itemhead"><span class="n" aria-hidden="true">7</span><h2 id="h7a"><span class="vh">Item 7: </span>Decision, and what to avoid</h2><span class="t">1 min</span></div>
+
+  <fieldset class="keeps" id="q7">
+    <legend>Three sentences of ours. Which one do you take into your next team? Tap one. That is your decision.</legend>
+    <label class="keep"><input type="radio" name="q7" value="1"><span class="paper"><span class="dot"></span><b>Decide who decides, and put it on one page.</b><small>For the organisation</small></span></label>
+    <label class="keep"><input type="radio" name="q7" value="2"><span class="paper"><span class="dot"></span><b>Argue about the work, with data and without labels.</b><small>For the team</small></span></label>
+    <label class="keep"><input type="radio" name="q7" value="3"><span class="paper"><span class="dot"></span><b>Sort before you react: standard, authority, or each other?</b><small>For the leader</small></span></label>
+  </fieldset>
+  <div class="answer" id="a7" aria-live="polite"></div>
+
+  <p class="sub">What to avoid</p>
+  <ul class="avoid">
+    <li>Treating all conflict as bad. Not all of it is <span class="src long">(Zhao et al., 2019, p. 129)</span>.</li>
+    <li>Blaming single persons. <b class="mk">Our reading:</b> look at the situation too.</li>
+    <li>Single talks while nobody has said who decides. <b class="mk">Our reading:</b> a talk can go well and change nothing.</li>
+    <li>Waiting for a deadline to unite the team. Pressure from outside may work only for a while <span class="src long">(Lau and Murnighan, 1998, pp. 333, 338)</span>.</li>
+  </ul>
+
+  <details class="plainfold">
+    <summary><span class="closed">Show sources and details</span><span class="open">Hide sources and details</span></summary>
+    <ul>
+      <li>The three sentences are ours. No paper gives them in this form.</li>
+      <li>The first rests on: no condition the authors tested changed the link between conflict about authority and lower performance <span class="src long">(de Wit et al., 2012, p. 371)</span>. Jehn advises resolving it quickly <span class="src">(1997, p. 554)</span>.</li>
+      <li>The second rests on: effective groups accepted open arguments about the task and did not accept open arguments about each other <span class="src long">(Jehn, 1997, pp. 550, 552)</span>.</li>
+      <li>The third rests on little. Only a handful of studies look at leaders who start useful conflict. Studies on musical groups and on sales found that leaders often encouraged it and were quick to stop controversies beside the point <span class="src long">(Zhao et al., 2019, p. 121)</span>.</li>
+      <li>On blaming persons: more studies look at the person of the leader than at the situation around the leader <span class="src long">(Zhao et al., 2019, p. 130)</span>. The authors speak of an over-focus on the person <span class="src">(p. 131)</span>. That one should look at the situation too is our reading.</li>
+    </ul>
+  </details>
+
+  <a class="btn" href="#minutes">Go to the minutes and sign</a>
+</section>
+
+</main>
+
+<section id="minutes" class="band" data-where="Your minutes" aria-labelledby="hm">
+  <div class="wrap">
+    <div class="paper" id="sheetmin">
+      <h2 id="hm">Minutes</h2>
+      <p class="note">Your notes of this meeting, written by your answers. Nothing leaves this device. They are gone when you close the tab.</p>
+      <dl class="record" id="record"></dl>
+      <table class="recap" id="recap" aria-label="Our six words and the research terms">
+        <thead><tr><th scope="col">Our word</th><th scope="col">Research term</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sw standard" aria-hidden="true"></span>Standard</td><td>task conflict</td></tr>
+          <tr><td><span class="sw authority" aria-hidden="true"></span>Authority</td><td>process conflict</td></tr>
+          <tr><td><span class="sw each" aria-hidden="true"></span>Each other</td><td>relationship conflict</td></tr>
+          <tr class="srcrow"><td colspan="2"><span class="src long">(de Wit et al., 2012, p. 360)</span></td></tr>
+          <tr><td>Starts it</td><td>instigation</td></tr>
+          <tr><td>Is in it</td><td>engagement</td></tr>
+          <tr><td>Handles it</td><td>management</td></tr>
+          <tr class="srcrow"><td colspan="2"><span class="src long">(Zhao et al., 2019, p. 113)</span></td></tr>
+        </tbody>
+      </table>
+      <div class="signrow">
+        <div class="sigbox">
+        <svg class="sig" viewBox="0 0 300 62" role="img" aria-labelledby="pic-sig">
+          <title id="pic-sig">The line for the signature.</title>
+          <path class="sigpath" pathLength="1" d="M22 44 C27 20 38 12 43 27 C46 38 37 47 36 38 C35 27 50 18 57 30 C61 38 66 41 72 31 C77 22 86 23 84 33 C82 41 91 42 98 33 C105 24 114 26 112 35 C111 42 122 40 130 34 C144 26 158 37 176 30 C186 26 196 31 208 28"/>
+          <path class="sigline" d="M8 50.5 C80 48.6 200 52.4 292 49.6"/>
+        </svg>
+        <svg class="landed" viewBox="0 0 44 36" aria-hidden="true"><use href="#fly"/></svg>
+        </div>
+        <p class="signlabel" id="signstate" aria-live="polite">Not signed yet. The decision is still in the air.</p>
+      </div>
+    </div>
+    <button class="btn" type="button" id="sign" hidden>Sign the minutes</button>
+    <p class="note" id="signnote">You sign after the decision. You take it at <a href="#item7">item 7</a>.</p>
+    <button class="btn plain" type="button" id="copy">Copy my minutes</button>
+    <p class="note" id="copynote" aria-live="polite"></p>
+    <textarea id="copyfallback" readonly aria-label="Your minutes as text"></textarea>
+    <button class="btn plain" type="button" id="back" hidden>Back to where I was</button>
+  </div>
+</section>
+
+<section id="appendix" class="wrap" data-where="Appendix" aria-labelledby="hap">
+  <h2 id="hap">Appendix</h2>
+  <p class="note">Not part of the 20 minutes. For anyone who wants to check us.</p>
+
+  <details>
+    <summary><span class="closed">Show the sources</span><span class="open">Hide the sources</span></summary>
+    <div class="ap">
+      <p>Every statement on this page that comes from a paper carries the page. Here are the papers, with the pages cited in the seven items.</p>
+      <ul>
+        <li>de Wit, F. R. C., Greer, L. L., &amp; Jehn, K. A. (2012). The paradox of intragroup conflict: A meta-analysis. <i>Journal of Applied Psychology, 97</i>(2), 360-390. Pages: 360, 361, 362, 362-363, 367, 368, 368-369, 371, 372, 374, 375.</li>
+        <li>Zhao, E. Y., Thatcher, S. M. B., &amp; Jehn, K. A. (2019). Instigating, engaging in, and managing group conflict: A review of the literature addressing the critical role of the leader in group conflict. <i>Academy of Management Annals, 13</i>(1), 112-147. Pages: 112, 113, 115, 121, 123-124, 124-125, 125, 126, 127, 127-128, 129, 130, 131, 134, 136, 136-137.</li>
+        <li>Jehn, K. A. (1997). A qualitative analysis of conflict types and dimensions in organizational groups. <i>Administrative Science Quarterly, 42</i>(3), 530-557. Pages: 539, 548, 550, 552, 554.</li>
+        <li>Lau, D. C., &amp; Murnighan, J. K. (1998). Demographic diversity and faultlines: The compositional dynamics of organizational groups. <i>Academy of Management Review, 23</i>(2), 325-340. Pages: 333, 338.</li>
+        <li>Read for our analysis and cited here only in the list of corrections: Jehn, K. A., &amp; Mannix, E. A. (2001). The dynamic nature of conflict: A longitudinal study of intragroup conflict and group performance. <i>Academy of Management Journal, 44</i>(2), 238-251.</li>
+        <li>The case: “Case 3: Two departments merged into one”, a one-page case text that our course gave us. We tell it in our own words and mark its facts with “(case)”.</li>
+      </ul>
+      <p>Where a sentence says “our reading” or “our sentence”, it is ours and no paper says it.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="closed">Show the use of AI</span><span class="open">Hide the use of AI</span></summary>
+    <div class="ap">
+      <p>This page was built with Claude by Anthropic, in one chat that began on 30 November 2026. The complete chat is handed in with this page.</p>
+      <p><strong>What the AI did.</strong> It read the five papers page by page and built a map of statements with pages. It drafted the analysis of the case and marked what is source, what is case and what is our reading. It proposed three directions for this page. It wrote the page, the interaction and the drawings as code. After each step it checked its own text against the papers.</p>
+      <p><strong>What we did.</strong> We decided at every step, and the decisions are logged. We set the rules: sources decide, and source and reading stay apart. We corrected the AI where it was wrong.</p>
+      <p><strong>Documented corrections.</strong> In each case an output of the AI was wrong or too simple. Some the AI found when it checked its own text. Some we found when we reviewed its work. Each entry says which. Three examples:</p>
+      <ul>
+        <li>The AI wrote that authors call conflict about authority “uniformly negative”. The paper says such conflicts “seem to be” so (de Wit et al., 2012, p. 374). Found by the AI’s own check. The hedge is back on the page.</li>
+        <li>The AI wrote that leaders who start a conflict without meaning to “tend to stay observers”. The paper names two outcomes, entangled or strategic observers (Zhao et al., 2019, p. 129). Found by the AI’s own check.</li>
+        <li>The first version of the bars let a full bar stand for a correlation of 0.70 and did not say so. Every bar looked stronger than it is. Found in our review. A full bar now stands for 1.00.</li>
+      </ul>
+      <details>
+        <summary><span class="closed">Show all 38 corrections</span><span class="open">Hide the list</span></summary>
+        <ol class="corr">
+          <li>Jehn (1997): the AI wrote that shifts between kinds of conflict were seen “but rarely”. The author adds that the low number may come from her method of coding (p. 553). Both parts are now given. Found by the AI’s own check.</li>
+          <li>Jehn (1997, p. 541): the AI named what three percentages are a share of. The paper does not say. The base is now marked as not stated. Found by the AI’s own check.</li>
+          <li>Lau and Murnighan (1998, p. 336): a paraphrase stood in quotation marks. It was replaced by the exact words. Found by the AI’s own check.</li>
+          <li>Jehn (1997, p. 550): “resolved more often” added a comparison the paper does not make. Found by the AI’s own check.</li>
+          <li>Jehn and Mannix (2001, pp. 242, 243, 246): the AI wrote that a good atmosphere comes before the healthier pattern of conflict. Atmosphere was measured at the same time as conflict. Only the work values were measured before. Found by the AI’s own check.</li>
+          <li>Zhao et al. (2019, p. 120): the AI wrote that “people” misread the intent of others. The source speaks of leaders. Found by the AI’s own check.</li>
+          <li>Lau and Murnighan (1998, p. 333): the AI dropped the condition with which Proposition 2 begins. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 360): words from Jehn and Mannix (2001, p. 238) were given as the definition of de Wit et al. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 372): the paper says conflict is more strongly linked to trust and satisfaction than to performance. The AI turned this into an order in time. The paper has no data over time (pp. 374-375). Found by the AI’s own check.</li>
+          <li>Lau and Murnighan (1998, pp. 333, 338): a statement about pressure from outside was made into a general rule. Found by the AI’s own check.</li>
+          <li>Lau and Murnighan (1998, p. 335): Proposition 4 was used to explain what staff tell a leader. It says nothing about that. Found by the AI’s own check.</li>
+          <li>Zhao et al. (2019, p. 129): “tend to stay observers” dropped the word entangled. Found by the AI’s own check.</li>
+          <li>Zhao et al. (2019, p. 120): once more a wrong subject, “powerful parties” where the source says leaders. Found by the AI’s own check.</li>
+          <li>Our recommendations gave time frames and group sizes next to source references, as if a paper carried them. None does. Found in our review. They are now worded as examples.</li>
+          <li>A sentence gave the external coaches a fixed role. No paper supports it, and the review does not cover external coaches (Zhao et al., 2019, p. 112). Found in our review. The sentence is gone.</li>
+          <li>Zhao et al. (2019, p. 125): the AI described avoiding as low concern “for both sides”. The source says low concern for oneself and for others. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 374): “uniformly negative” without “seem to be”. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 367): “they rarely come alone” overstated correlations between .52 and .67. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 374): two sentences read like a process inside one team. The paper compares studies. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, pp. 367, 368): “need not hurt” holds for performance only, not for trust and satisfaction. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 360): our own plain wording carried the page of the paper’s definition. Paper and reading are now separate on each sheet. Found by the AI’s own check.</li>
+          <li>The bars for de Wit et al. (2012, pp. 367, 368): a full bar stood for a correlation of 0.70, and the page did not say so. Found in our review. A full bar now stands for 1.00, and the note says so.</li>
+          <li>The same bars showed figures without saying how many results stand behind them. They range from 7 to 95 (Tables 2 and 3, pp. 367, 368). Found in our review. Each figure now carries k. That k counts results and not studies was found by the AI’s own check.</li>
+          <li>The case sheet: the AI wrote in a draft of item 4 that “two people approve” a release. The case sheet says the coaches run sprint planning and the engineering group leader approves technical changes. The page now says that. Found by the AI’s own check.</li>
+          <li>de Wit et al. (2012, p. 371): a draft of item 7 said no tested condition “softened” conflict about authority. The paper says none changed its link with performance. Found by the AI’s own check.</li>
+          <li>Zhao et al. (2019, pp. 115, 118): a draft of item 3 said leaders start conflict “through who is in the group”. The paper means differences in background between the leader and the members. Found by the AI’s own check.</li>
+          <li>Zhao et al. (2019, p. 113): the AI wrote that the authors “find three parts”. The three parts are the frame that orders their review, not a result. Found in our review.</li>
+          <li>Zhao et al. (2019, p. 121): the AI wrote that “leaders in the reviewed studies” encouraged useful conflict. The paper says only a handful of studies look at this and names two fields, musical groups and sales. Found in our review.</li>
+          <li>Zhao et al. (2019, pp. 130-131): the AI wrote that research looks “too little at structure”. The paper says more studies look at the person of the leader than at the situation, and speaks of an over-focus on the person. The rest was our judgement. Found in our review. The exact words of p. 131 were added by the AI’s own check.</li>
+          <li>The AI wrote that having nobody in charge “is common in student groups”, without a source. It is now worded as our own experience. Found in our review.</li>
+          <li>At item 4 the answer stood under the question before the reader had guessed. It now appears after the guess. Found in our review.</li>
+          <li>At item 6 the result could say that the decision “belongs to nobody yet”, and it said nearly the same about authority twice. The result now has five short parts. Found in our review.</li>
+          <li>The first full version used words that a reader from outside the course could not know, such as the terms of the papers, “matters arising” and “pinboard”. Found in our review. The main path is now in plain words, and the sources and details are in folds.</li>
+          <li>A label in a fold said “in the paper’s words” in front of a sentence that was our own summary. Found by the AI’s own check, before the page went out. The label now says “The full statement”.</li>
+          <li>The case scene at item 4 said that the engineers “have been there for years” and that the developers were “hired from start-ups”. The case text says “most of them” in both places, and it names start-ups and agencies. Found by the AI’s own check, before the page went out. The sentence had stood since the version before.</li>
+          <li>This list said “Found in our review” for two entries that the AI’s own check had found, and it named no finder for 22 others. Found in our review. Each entry now says who found it.</li>
+          <li>The cover said “about 20 minutes”. The bar on the cover said “about 19 min”, and this appendix said “the 19 minutes”. Found in our review. All three now say 20.</li>
+          <li>The plain version pushed the six research terms and the reason why the two concepts need each other too far back. The assignment asks for both. Found in our review. The reason is back at item 3, and the six terms stand side by side in the minutes.</li>
+        </ol>
+      </details>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="closed">Show who we are</span><span class="open">Hide who we are</span></summary>
+    <div class="ap">
+      <p>We are Group 3A of the master seminar “Leaders, Groups and their Organizational Environment” (267.015) at JKU Linz, Austria, winter term 2026/27. This page is our group work “Leadership Challenges in Practice” on case 3. In class we present the same case on a pinboard, a board with cards. If you are in our seminar, copy your minutes and bring them along.</p>
+      <p>This page stores nothing and sends nothing. Your answers stay in this tab. It loads no fonts, scripts or images from elsewhere. All drawings were made for this page.</p>
+    </div>
+  </details>
+</section>
+
+<div id="bar">
+  <div class="in">
+    <div class="txt">
+      <div id="where">7 items, about 20 min</div>
+      <div id="last">Minutes: no entry yet</div>
+    </div>
+    <span class="minwrap"><svg id="flybar" viewBox="0 0 44 36" aria-hidden="true"><use href="#fly"/></svg><button class="btn" type="button" id="tomin">Minutes</button></span>
+  </div>
+</div>
+<div class="vh" id="announce" aria-live="polite"></div>
+<noscript><p class="wrap note">The minutes and the feedback need JavaScript. Everything else can be read without it.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "meeting-3A";
+  var SAID = {
+    A: "That is not good enough to hand in.",
+    B: "Who said you get to decide that?",
+    C: "It is always the same with you.",
+    D: "Nobody said anything. Someone just stopped answering."
+  };
+  var OURS = {A: "standard", B: "authority", C: "each"};
+  var NAME = {
+    standard: ["standard", "task conflict"],
+    authority: ["authority", "process conflict"],
+    each: ["each other", "relationship conflict"]
+  };
+  var NOTED = {
+    A: "Noted. Keep the sentence in mind. At item 2 you find out what kind of conflict it was.",
+    B: "Noted. Keep the sentence in mind. At item 2 you find out what kind of conflict it was.",
+    C: "Noted. Keep the sentence in mind. At item 2 you find out what kind of conflict it was.",
+    D: "Noted. Silence counts too. Item 5 comes back to it."
+  };
+  var FEED = {
+    A: {
+      standard: "We put it there too. The argument is about the work and how good it has to be (p. 360).",
+      authority: "We would put it on the standard sheet. Nobody argues about who does what or who decides. The argument is about the work and how good it has to be (p. 360).",
+      each: "We would put it on the standard sheet. It is a hard sentence. But it is about the work, not about the person (p. 360)."
+    },
+    B: {
+      standard: "We would put it on the authority sheet. The sentence does not say the decision was wrong. It asks who had the right to take it. That is about how the work is organised (p. 360).",
+      authority: "We put it there too. Nobody argues about the work here. The argument is about who decides. That is part of how the work is organised (p. 360).",
+      each: "We would put it on the authority sheet. It sounds personal, and arguments about roles often do (pp. 362-363). But the question is still who decides (p. 360)."
+    },
+    C: {
+      standard: "We would put it on the each other sheet. A complaint about the work may lie under it. But the sentence no longer says so. It is about the person (p. 360).",
+      authority: "We would put it on the each other sheet. “Always” and “with you” are about the person, not about who decides (p. 360).",
+      each: "We put it there too. The work has left the sentence. What remains is the other person (p. 360)."
+    }
+  };
+  var Q3NAME = {"in": "one of us was in charge", out: "someone outside the group", none: "nobody"};
+  var A3 = {
+    "in": "Then this item fits that person. The studies are about leaders who are officially in charge of a group (p. 112).",
+    out: "Then this item fits only partly. The studies are about the leader inside the group (p. 112). Our reading: the three parts help with people outside too, but no study says so.",
+    none: "In our experience that is the usual case in student groups. The studies are about leaders who are officially in charge. Groups without such a leader are left for later research (pp. 112, 136-137). So for your group the three parts are an idea to try, not a research result."
+  };
+  var A4 = {
+    each: "We see it the same way.",
+    authority: "We see it differently. But you are close: authority lies right under the top sheet.",
+    standard: "We see it differently. The standard is there, but at the bottom."
+  };
+  var QK = {
+    k1: {ours: "standard", why: "It is about how good the work has to be (de Wit et al., 2012, p. 360)."},
+    k2: {ours: "authority", why: "It is about who decides. Nobody says the release is bad (p. 360)."},
+    k3: {ours: "each", why: "The work has left the sentence. It is about the others as people (p. 360)."}
+  };
+  var G1 = {
+    standard: "We read it that way too. The two groups disagree about what finished work must include (p. 360). But it is close to the line, because it is also about when a step is done.",
+    authority: "Close. We read it as standard. Nobody argues about who writes or who decides. They argue about what finished work must include (p. 360). It becomes authority with the question: who decides whether this may go out?",
+    each: "Not yet. Nobody is talking about the others as people (p. 360)."
+  };
+  var G2 = {
+    none: "Yes. This is the trap. Staying away is not a kind of conflict. It is what conflict does to people (de Wit et al., 2012, p. 362; Jehn, 1997, p. 539). So go one step back. What was said before they stopped coming?",
+    each: "It feels personal. But staying away is a result of conflict, not a kind of it (de Wit et al., 2012, p. 362; Jehn, 1997, p. 539).",
+    standard: "The cause may lie there. But staying away is a result of conflict, not a kind of it (de Wit et al., 2012, p. 362; Jehn, 1997, p. 539).",
+    authority: "The cause may lie there. But staying away is a result of conflict, not a kind of it (de Wit et al., 2012, p. 362; Jehn, 1997, p. 539)."
+  };
+  var G3NAME = {observer: "staying out on purpose", avoider: "avoiding the problem", open: "cannot tell yet"};
+  var G3 = {
+    open: "Yes. From outside both look the same. The difference is the reason: his own interest in one case, not caring in the other (Zhao et al., 2019, p. 134). The case tells us what he does. It does not tell us why.",
+    observer: "Possible. But we do not know his reasons, and the reason is the whole difference (Zhao et al., 2019, p. 134). We left it open.",
+    avoider: "Possible, and avoiding does harm (Zhao et al., 2019, p. 127). But we do not know his reasons, and the reason is the whole difference (p. 134). We left it open."
+  };
+  var SETTLE = {leader: "the team’s leader", above: "someone above", nobody: "nobody yet"};
+  var STARTED = {taken: "a decision", open: "a decision nobody took", other: "not known"};
+  var STAND = {party: "takes a side", pulled: "was pulled in", out: "stays out", noone: "there is none"};
+  var WHO = {leader: "the team’s leader", above: "the person above the team", nobody: "nobody yet"};
+  var MOVE = {
+    authority: {lead: "Get the authority question decided first.", min: "get the authority question decided.",
+      s: "nothing the researchers tested changed the link between this kind of conflict and worse team results (de Wit et al., 2012, p. 371). One study advises settling it quickly (Jehn, 1997, p. 554).",
+      r: "do not let the team fight it out. Get it decided, or take it to the person who can decide."},
+    each: {lead: "Stop the argument about each other first.", min: "stop the argument about each other.",
+      s: "teams should be better off without this kind of conflict (de Wit et al., 2012, p. 375). One study advises settling it quickly (Jehn, 1997, p. 554).",
+      r: "stop it, do not debate it. Then look for what lies under it."},
+    standard: {lead: "Keep the argument about the standard open.", min: "keep the argument about the standard open.",
+      s: "across all studies this kind goes with neither better nor worse team results, and under some conditions with better ones (de Wit et al., 2012, pp. 368, 375). One study advises discussing it openly (Jehn, 1997, p. 554).",
+      r: "put the two standards side by side and argue with facts."}
+  };
+  var LIMIT = "A limit: the author of that one study says her advice needs testing elsewhere (Jehn, 1997, p. 554).";
+  var FIRST = {"1": "tomorrow, ask: “Who has the last word here, and where is it written?”", "2": "tomorrow, ask: “What would show us which way works better?”", "3": "tomorrow, ask first: “Is this about the work, who decides, or us?”"};
+  var KEEP = {"1": "Decide who decides, and put it on one page.", "2": "Argue about the work, with data and without labels.", "3": "Sort before you react: standard, authority, or each other?"};
+  var state = {q1: null, q2: null, front: "standard", q3: null, step4: 2, q4: null,
+               k1: null, k2: null, k3: null, g1: null, g2: null, g3: null,
+               t: {team: null, text: "", pick: "", s2: false, sheet: null, under: [], s4: false, settle: null, started: null, stand: null},
+               q7: null, signed: false, last: null};
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(KEY));
+    if (saved && typeof saved === "object") {
+      for (var key in state) { if (saved[key] !== undefined && saved[key] !== null && key !== "t") { state[key] = saved[key]; } }
+      if (saved.t && typeof saved.t === "object") { for (var kt in state.t) { if (saved.t[kt] !== undefined && saved.t[kt] !== null) { state.t[kt] = saved.t[kt]; } } }
+      if (!Array.isArray(state.t.under)) { state.t.under = []; }
+    }
+  } catch (e) {}
+  function save(){ try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function $(id){ return document.getElementById(id); }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SHEETS = ["standard", "authority", "each"];
+  function isSheet(v){ return SHEETS.indexOf(v) > -1; }
+
+  /* show which option of a group is chosen */
+  function mark(name, value){
+    var inputs = document.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < inputs.length; i++) {
+      var on = Array.isArray(value) ? value.indexOf(inputs[i].value) > -1 : inputs[i].value === value;
+      inputs[i].checked = on;
+      inputs[i].parentNode.classList.toggle("on", on);
+    }
+  }
+
+  /* which sentence is sorted at item 2 */
+  function sortKey(){ return (state.q1 === "A" || state.q1 === "B" || state.q1 === "C") ? state.q1 : "B"; }
+  function myCase(){ return (state.t.text || "").replace(/\s+/g, " ").trim() || state.t.pick || ""; }
+  function mySheets(){ return isSheet(state.t.sheet) ? [state.t.sheet].concat(state.t.under) : []; }
+  function firstSheet(){
+    var s = mySheets();
+    if (!s.length) { return null; }
+    return s.indexOf("authority") > -1 ? "authority" : s.indexOf("each") > -1 ? "each" : "standard";
+  }
+  function toolDone(){ return !!(firstSheet() && state.t.s4 && state.t.settle && state.t.started && state.t.stand); }
+
+  var withTerms = false;
+  function nm(v){ return NAME[v][0] + (withTerms ? " (" + NAME[v][1] + ")" : ""); }
+  function entries(){
+    var list = [], t = state.t, L;
+    list.push({head: "Item 1, left over from last time", mine: !!state.q1,
+      lines: [state.q1 ? (state.q1 === "D" ? "Last time a group got tense, " + SAID.D.charAt(0).toLowerCase() + SAID.D.slice(1)
+                                           : "Last time a group got tense, someone said: “" + SAID[state.q1] + "”") : "no entry"]});
+    var k = sortKey(); L = ["no entry"];
+    if (state.q2) {
+      L = ["“" + SAID[k] + "”", "I put it on: " + nm(state.q2) + "."];
+      if (state.q2 !== OURS[k]) { L.push("The three students put it on: " + nm(OURS[k]) + "."); }
+    }
+    list.push({head: "Item 2, what is it about?", lines: L, mine: !!state.q2});
+    list.push({head: "Item 3, who is in it?", lines: [state.q3 ? "In my group, the one who could have ended the argument: " + Q3NAME[state.q3] + "." : "no entry"], mine: !!state.q3});
+    L = ["no entry"];
+    if (state.q4) { L = ["My guess for the top sheet in the case: " + nm(state.q4) + "."]; if (state.q4 !== "each") { L.push("The three students put on top: " + nm("each") + "."); } }
+    list.push({head: "Item 4, one case, three sheets", lines: L, mine: !!state.q4});
+    L = [];
+    var quick = [state.k1, state.k2, state.k3];
+    if (quick[0] || quick[1] || quick[2]) { L.push("Quick round: " + quick.map(function(v){ return v ? nm(v) : "no answer"; }).join(", ") + "."); }
+    if (state.g1) { L.push("Documentation later: " + nm(state.g1) + "."); }
+    if (state.g2) { L.push("Staying away: " + (state.g2 === "none" ? "none of the three" : nm(state.g2)) + "."); }
+    if (state.g3) { L.push("Head of the department: " + G3NAME[state.g3] + "."); }
+    list.push({head: "Item 5, your turn", lines: L.length ? L : ["no entry"], mine: !!L.length});
+    L = [];
+    var c = myCase(), s = mySheets();
+    if (c) { L.push("My case: “" + c + "”"); }
+    if (s.length) { L.push("It is about: " + nm(s[0]) + "."); if (s.length > 1) { L.push("Under it: " + s.slice(1).map(function(v){ return nm(v); }).join(" and ") + "."); } }
+    else if (t.sheet === "left") { L.push("Someone left or went quiet. That is a result, not a kind of conflict."); }
+    else if (t.sheet === "lack") { L.push("Nobody disagrees. That is not a conflict inside the team."); }
+    if (toolDone()) {
+      L.push("Could decide it: " + SETTLE[t.settle] + ".");
+      L.push("Started by: " + STARTED[t.started] + ".");
+      L.push("The leader: " + STAND[t.stand] + ".");
+      L.push("First move: " + MOVE[firstSheet()].min);
+    }
+    list.push({head: "Item 6, your own case", lines: L.length ? L : ["no entry"], mine: !!L.length});
+    list.push({head: "Decision", lines: [state.q7 ? KEEP[state.q7] : "open, you take it at item 7"], mine: !!state.q7});
+    return list;
+  }
+
+  function renderRecord(){
+    var dl = $("record"); dl.textContent = "";
+    var n = 0;
+    entries().forEach(function(e){
+      var d = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = e.head;
+      e.lines.forEach(function(x){ var sp = document.createElement("span"); sp.textContent = x; dd.appendChild(sp); });
+      if (!e.mine) { dd.className = "none"; } else { n++; }
+      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    });
+    $("tomin").textContent = n ? "Minutes (" + n + ")" : "Minutes";
+  }
+
+  function minutesText(){
+    var lines = ["Minutes: A meeting that ends with a decision", ""];
+    withTerms = true;
+    var list = entries();
+    withTerms = false;
+    list.forEach(function(e){ lines.push(/\?$/.test(e.head) ? e.head : e.head + ":"); e.lines.forEach(function(x){ lines.push("  " + x); }); });
+    lines.push(""); lines.push(state.signed ? "Signed." : "Not signed yet.");
+    return lines.join("\n");
+  }
+
+  /* the line at the foot types itself */
+  var timer = null;
+  function typeLast(text, animate){
+    var el = $("last");
+    if (timer) { clearInterval(timer); timer = null; }
+    if (!animate || reduce) { el.textContent = text; return; }
+    var i = 0; el.textContent = "";
+    timer = setInterval(function(){
+      i += 2; el.textContent = text.slice(0, i);
+      if (i >= text.length) { clearInterval(timer); timer = null; }
+    }, 22);
+  }
+  function note(text){ state.last = text; save(); typeLast(text, true); renderRecord(); }
+
+  /* items 1 and 2 */
+  function renderQ1(){
+    mark("q1", state.q1);
+    $("a1").textContent = state.q1 ? NOTED[state.q1] : "";
+    $("skip1").hidden = !!state.q1;
+    var b = $("bubble");
+    if (!state.q1) { b.textContent = "What was said?"; b.className = "bubble empty"; }
+    else if (state.q1 === "D") { b.textContent = "…"; b.className = "bubble gone"; }
+    else { b.textContent = "“" + SAID[state.q1] + "”"; b.className = "bubble"; }
+    $("wire").setAttribute("class", state.q1 === "D" ? "away" : "");
+  }
+  function renderQ2(){
+    var k = sortKey(), q = $("q2text");
+    var lead = state.q1 === "D" ? "At item 1 you said that nobody said anything. Silence is on none of the three sheets, and item 5 explains why. So take this sentence: "
+             : state.q1 ? "You picked: "
+             : "You made no entry at item 1. So take this sentence: ";
+    q.textContent = "";
+    q.appendChild(document.createTextNode(lead));
+    var s = document.createElement("span"); s.className = "said"; s.textContent = "“" + SAID[k] + "”";
+    q.appendChild(s);
+    q.appendChild(document.createTextNode(" On which sheet does it belong? Tap one."));
+    mark("q2", state.q2);
+    $("a2").textContent = state.q2 ? FEED[k][state.q2] : "";
+  }
+
+  /* item 3 */
+  function renderQ3(){ mark("q3", state.q3); $("a3").textContent = state.q3 ? A3[state.q3] : ""; }
+
+  /* item 4: one step per tap */
+  function renderSteps(){
+    var steps = document.querySelectorAll("#steps4 .step");
+    for (var i = 0; i < steps.length; i++) { steps[i].classList.toggle("todo", (+steps[i].getAttribute("data-step")) > state.step4); }
+    var b = $("next4");
+    b.hidden = state.step4 >= 6;
+    b.textContent = "Show step " + (state.step4 + 1);
+    mark("q4", state.q4);
+    $("a4").textContent = state.q4 ? A4[state.q4] : "";
+    $("top4").hidden = !state.q4;
+  }
+
+  /* item 5 */
+  function renderFive(){
+    ["k1", "k2", "k3"].forEach(function(n){
+      mark(n, state[n]);
+      var v = state[n], q = QK[n];
+      $("a" + n).textContent = !v ? "" : (v === q.ours ? "Yes. " : "We put it on the " + NAME[q.ours][0] + " sheet. ") + q.why;
+    });
+    mark("g1", state.g1); $("ag1").textContent = state.g1 ? G1[state.g1] : "";
+    mark("g2", state.g2); $("ag2").textContent = state.g2 ? G2[state.g2] : "";
+    mark("g3", state.g3); $("ag3").textContent = state.g3 ? G3[state.g3] : "";
+  }
+
+  /* item 6: the tool */
+  function line(parent, cls, label, text){
+    var p = document.createElement("p"); if (cls) { p.className = cls; }
+    if (label) { var b = document.createElement("b"); b.className = "mk"; b.textContent = label + " "; p.appendChild(b); }
+    p.appendChild(document.createTextNode(text)); parent.appendChild(p);
+  }
+  function renderTool(){
+    var t = state.t, sheetOk = isSheet(t.sheet);
+    mark("t1", t.team); $("t1n").hidden = t.team !== "no";
+    $("t2").hidden = !t.team;
+    if ($("mine").value !== t.text) { $("mine").value = t.text; }
+    var tk = $("taken");
+    if (tk) { tk.hidden = !(t.pick && !t.text); tk.textContent = t.pick ? "Taken from item 1: “" + t.pick + "”" : ""; }
+    $("t3").hidden = !(t.team && t.s2);
+    mark("t3", t.sheet);
+    $("t3left").hidden = t.sheet !== "left"; $("t3lack").hidden = t.sheet !== "lack";
+    $("t4").hidden = !(t.team && t.s2 && sheetOk);
+    var labels = document.querySelectorAll("#t4 .pill");
+    for (var i = 0; i < labels.length; i++) { labels[i].hidden = labels[i].getAttribute("data-s") === t.sheet; }
+    mark("t4", t.under);
+    $("t5").hidden = !(t.team && t.s2 && sheetOk && t.s4);
+    mark("t5a", t.settle); mark("t5b", t.started); mark("t5c", t.stand);
+    var done = toolDone() && t.team && t.s2;
+    $("t6").hidden = !done;
+    var r = $("result"); r.textContent = "";
+    if (!done) { return; }
+    var f = firstSheet(), m = MOVE[f];
+    line(r, "move", "", m.lead);
+    line(r, "", "The research:", m.s);
+    line(r, "", "Our reading:", m.r);
+    if (t.stand === "noone" || t.settle === "nobody") { line(r, "", "The leader:", "nobody is in charge yet. The studies only cover leaders who are officially in charge (Zhao et al., 2019, p. 112). Our reading: first ask who should decide."); }
+    else if (t.started === "open") { line(r, "", "The leader:", "our reading is that a decision nobody took started this. Then the first move is that decision. It belongs to " + WHO[t.settle] + "."); }
+    else { line(r, "", "The leader:", "forcing a result and avoiding the problem both do harm (Zhao et al., 2019, p. 127)."); }
+    line(r, "lim", "", t.team === "no" ? "A limit: your case is with someone outside the team, so this move may not fit." : LIMIT);
+  }
+
+  /* item 7 and the signature */
+  function renderDecision(){
+    mark("q7", state.q7);
+    var a7 = $("a7"); a7.textContent = "";
+    if (state.q7) { line(a7, "", "", "Decided. It is in your minutes."); line(a7, "", "Our reading:", FIRST[state.q7]); }
+    $("sheetmin").classList.toggle("signed", state.signed);
+    document.body.classList.toggle("signed-all", state.signed);
+    $("signstate").textContent = state.signed ? "Signed. One signature is enough." : "Not signed yet. The decision is still in the air.";
+    $("sign").hidden = !state.q7 || state.signed;
+    $("signnote").hidden = !!state.q7;
+  }
+
+  function renderAll(){
+    renderQ1(); renderQ2(); renderQ3(); renderSteps(); renderFive(); renderTool(); renderDecision(); renderRecord();
+  }
+
+  document.addEventListener("change", function(ev){
+    var e = ev.target, n = e.name, v = e.value, t = state.t;
+    if (!n) { return; }
+    if (n === "q1") {
+      if (sortKey() !== ((v === "A" || v === "B" || v === "C") ? v : "B")) { state.q2 = null; }
+      state.q1 = v; renderQ1(); renderQ2();
+      note("Item 1: " + (v === "D" ? "nobody said anything" : "“" + SAID[v] + "”"));
+    } else if (n === "q2") { state.q2 = v; renderQ2(); note("Item 2: " + NAME[v][0]); }
+    else if (n === "q3") { state.q3 = v; renderQ3(); note("Item 3: " + Q3NAME[v]); }
+    else if (n === "q4") { state.q4 = v; renderSteps(); note("Item 4: my guess, " + NAME[v][0]); }
+    else if (n === "k1" || n === "k2" || n === "k3" || n === "g1" || n === "g2" || n === "g3") {
+      state[n] = v; renderFive();
+      note("Item 5: " + (isSheet(v) ? NAME[v][0] : n === "g2" ? "none of the three" : G3NAME[v]));
+    }
+    else if (n === "t1") { t.team = v; renderTool(); note("Item 6: " + (v === "yes" ? "inside one team" : "with someone outside")); }
+    else if (n === "t3") { t.sheet = v; t.under = []; t.s4 = false; renderTool(); note("Item 6: " + (isSheet(v) ? NAME[v][0] : v === "left" ? "someone left or went quiet" : "nobody disagrees")); }
+    else if (n === "t4") {
+      var boxes = document.querySelectorAll('input[name="t4"]'); t.under = [];
+      for (var i = 0; i < boxes.length; i++) { if (boxes[i].checked && boxes[i].value !== t.sheet) { t.under.push(boxes[i].value); } }
+      renderTool(); note("Item 6: under it, " + (t.under.length ? t.under.map(function(x){ return NAME[x][0]; }).join(" and ") : "nothing"));
+    }
+    else if (n === "t5a") { t.settle = v; renderTool(); note("Item 6: could settle it, " + SETTLE[v]); }
+    else if (n === "t5b") { t.started = v; renderTool(); note("Item 6: started by " + STARTED[v]); }
+    else if (n === "t5c") { t.stand = v; renderTool(); note("Item 6: the leader " + STAND[v]); }
+    else if (n === "q7") { state.q7 = v; renderDecision(); note("Decision: " + KEEP[v]); }
+    if (ev.target.name) { $("announce").textContent = "Added to the minutes."; }
+  });
+
+  $("mine").addEventListener("input", function(){
+    state.t.text = this.value.slice(0, 240); save(); renderRecord();
+    var tk = $("taken"); if (tk) { tk.hidden = !!state.t.text || !state.t.pick; }
+  });
+  $("usemine").addEventListener("click", function(){
+    state.t.text = ""; state.t.pick = SAID[sortKey()]; state.t.s2 = true; renderTool(); note("Item 6: “" + state.t.pick + "”");
+  });
+  $("t2go").addEventListener("click", function(){
+    state.t.s2 = true; renderTool(); note("Item 6: " + (myCase() ? "“" + myCase() + "”" : "no sentence"));
+  });
+  $("t4go").addEventListener("click", function(){
+    state.t.s4 = true; renderTool(); save();
+  });
+  $("next4").addEventListener("click", function(){
+    if (state.step4 < 6) { state.step4++; save(); renderSteps(); }
+    var li = document.querySelector('#steps4 .step[data-step="' + state.step4 + '"]');
+    if (li && li.scrollIntoView) { li.scrollIntoView({block: "nearest"}); }
+  });
+
+  /* the three sheets as one stack: a tab brings its sheet to the front */
+  var tabs = [].slice.call(document.querySelectorAll(".tab"));
+  function front(name, focus){
+    $("pile").setAttribute("data-front", name);
+    tabs.forEach(function(tb){
+      var on = tb.getAttribute("data-sheet") === name;
+      tb.setAttribute("aria-selected", on ? "true" : "false");
+      tb.tabIndex = on ? 0 : -1;
+      $("sheet-" + tb.getAttribute("data-sheet")).hidden = !on;
+      if (on && focus) { tb.focus(); }
+    });
+    state.front = name; save();
+  }
+  $("stack").classList.add("js");
+  $("tabs").hidden = false;
+  tabs.forEach(function(tb, i){
+    $("sheet-" + tb.getAttribute("data-sheet")).setAttribute("role", "tabpanel");
+    $("sheet-" + tb.getAttribute("data-sheet")).setAttribute("aria-labelledby", tb.id);
+    tb.addEventListener("click", function(){ front(tb.getAttribute("data-sheet")); });
+    tb.addEventListener("keydown", function(e){
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); front(tabs[(i + d + 3) % 3].getAttribute("data-sheet"), true); }
+    });
+  });
+  front(isSheet(state.front) ? state.front : "standard");
+
+  /* where am I in the agenda */
+  var parts = document.querySelectorAll("[data-where]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { $("where").textContent = e.target.getAttribute("data-where"); } });
+    }, {rootMargin: "-35% 0px -60% 0px"});
+    for (var i = 0; i < parts.length; i++) { io.observe(parts[i]); }
+  }
+
+  /* to the minutes and back */
+  var cameFrom = null;
+  $("tomin").addEventListener("click", function(){
+    cameFrom = window.pageYOffset;
+    $("back").hidden = false;
+    $("minutes").scrollIntoView();
+    $("hm").setAttribute("tabindex", "-1"); $("hm").focus({preventScroll: true});
+  });
+  $("back").addEventListener("click", function(){
+    if (cameFrom !== null) { window.scrollTo(0, cameFrom); }
+    $("back").hidden = true; cameFrom = null;
+  });
+
+  /* the one movement: the signature is written and the butterfly lands */
+  $("sign").addEventListener("click", function(){
+    if (!state.q7) { return; }
+    state.signed = true; save(); renderDecision();
+  });
+
+  /* copy */
+  $("copy").addEventListener("click", function(){
+    var text = minutesText(), msg = $("copynote"), btn = $("copy");
+    function done(){ msg.textContent = "Copied. You can paste it into your notes or a message."; btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = "Copy my minutes"; }, 2500); }
+    function byHand(){
+      var ta = $("copyfallback"); ta.style.display = "block"; ta.value = text; ta.focus(); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      if (ok) { done(); } else { msg.textContent = "Copying is blocked here. The text is marked below: copy it by hand."; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, byHand); } else { byHand(); }
+  });
+
+  $("next4").hidden = false;
+  renderAll();
+  typeLast(state.last || "Minutes: no entry yet", false);
+})();
+</script>
+</body>
+</html>

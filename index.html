@@ -381,6 +381,50 @@ details.plainfold{margin-top:1.6rem;border-top:2px solid rgba(46,58,73,.2);borde
 .recap .srcrow:last-child td{padding-bottom:0}
 .recap .sw{display:inline-block;width:.72rem;height:.72rem;margin-right:.45rem;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--navy2)}
 .answer p + p{margin-top:.55rem}
+
+/* laptop and desktop: wider page, two columns where it helps, agenda at the side */
+.side{display:none}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--navy2)}
+  .btn.plain:hover{background:var(--calm)}
+  #tomin:hover{background:#fff}
+  .choice:not(.on):hover,.pill:not(.on):not(.standard):not(.authority):not(.each):hover{background:#D3DEEB}
+  .pill.standard:not(.on):hover,.pill.authority:not(.on):hover,.pill.each:not(.on):hover,.st:not(.on):hover,.tab[aria-selected="false"]:hover{box-shadow:inset 0 0 0 3px var(--navy)}
+  .keep:not(.on):hover .paper{box-shadow:0 0 0 2px var(--navy2),5px 6px 0 rgba(46,58,73,.10)}
+  summary:hover span,.linkbtn:hover{text-decoration-thickness:3px}
+  .goal3 a:hover{background:var(--paper)}
+}
+@media (min-width:64rem){
+  body{font-size:19px}
+  .wrap{max-width:46rem;padding:0 2rem}
+  #bar .in{max-width:46rem;padding:0 2rem}
+  #cover.wrap{max-width:68rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3.5rem;align-items:start;padding-top:3.5rem}
+  #cover > *{grid-column:1}
+  #cover > .scene{grid-column:2;grid-row:1 / span 6;margin-top:.4rem;align-self:start}
+  #cover h1{font-size:3.3rem}
+  section[aria-labelledby="agendahead"] > .wrap{max-width:62rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3.5rem;align-items:center}
+  section[aria-labelledby="agendahead"] .agenda{grid-column:1;grid-row:1 / span 2}
+  section[aria-labelledby="agendahead"] .howto{grid-column:2;grid-row:1;margin-top:0}
+  section[aria-labelledby="agendahead"] .btn{grid-column:2;grid-row:2;align-self:start}
+  .btn{width:fit-content;min-width:17rem;padding:.6rem 2.2rem}
+  #bar .btn,.btn.small{min-width:0}
+  .item .scene svg{max-width:32rem;margin:0 auto}
+  .item{margin-top:5rem}
+  .pairnotes{gap:1.2rem}
+}
+@media (min-width:80rem){
+  .side{display:block;position:fixed;top:5.5rem;left:calc(50vw - 39rem);width:13.5rem;z-index:5;font-size:.9rem;line-height:1.3;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .side.on{opacity:1;visibility:visible}
+  .side-h{font-weight:800;color:var(--navy);font-size:1rem;margin-bottom:.6rem}
+  .side ol{border-top:2px solid var(--navy2)}
+  .side li a{display:grid;grid-template-columns:1.7rem 1fr;gap:.6rem;align-items:center;padding:.45rem .2rem;color:var(--note2);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(46,58,73,.12)}
+  .side .n{width:1.6rem;height:1.6rem;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(86,96,112,.5);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem}
+  .side li a:hover{color:var(--navy)}
+  .side li a.now{color:var(--navy);font-weight:800}
+  .side li a.now .n{background:var(--navy);color:#fff;box-shadow:none}
+  .side-x a{font-size:.85rem}
+}
+@media print{.side{display:none!important}}
 </style>
 </head>
 <body>
@@ -439,7 +483,7 @@ details.plainfold{margin-top:1.6rem;border-top:2px solid rgba(46,58,73,.2);borde
     <figcaption>Two floors under one roof: one department, two groups.</figcaption>
   </figure>
 
-  <p class="lead">We are three master’s students at a university in Austria. For a course on leadership we studied one case: two departments were put into one, and now they fight. This page is what we learned from it.</p>
+  <p class="lead">Our case: a manufacturer of industrial control systems merged its long-established engineering department with a newly built digital team. Who decides on architecture and release dates was never clarified. Disagreements about the work turned into conflicts between two camps (case).</p>
   <p>It is built as a meeting with seven points, called items. It takes about 20 minutes and ends with a decision. In our case that last part stopped happening.</p>
 
   <div class="goalbox">
@@ -477,6 +521,20 @@ details.plainfold{margin-top:1.6rem;border-top:2px solid rgba(46,58,73,.2);borde
   </div>
 </section>
 
+<nav class="side" aria-label="Agenda">
+  <p class="side-h">Agenda</p>
+  <ol>
+    <li><a href="#item1"><span class="n">1</span><span>Left over from last time</span></a></li>
+    <li><a href="#item2"><span class="n">2</span><span>What is it about?</span></a></li>
+    <li><a href="#item3"><span class="n">3</span><span>Who is in it?</span></a></li>
+    <li><a href="#item4"><span class="n">4</span><span>One case, three sheets</span></a></li>
+    <li><a href="#item5"><span class="n">5</span><span>Your turn</span></a></li>
+    <li><a href="#item6"><span class="n">6</span><span>Your own case</span></a></li>
+    <li><a href="#item7"><span class="n">7</span><span>Decision, and what to avoid</span></a></li>
+    <li class="side-x"><a href="#minutes"><span class="n m">✓</span><span>Your minutes</span></a></li>
+    <li class="side-x"><a href="#appendix"><span class="n m">+</span><span>Appendix</span></a></li>
+  </ol>
+</nav>
 <main>
 
 <section class="item wrap" id="item1" data-where="Item 1 of 7, about 19 min left" aria-labelledby="h1a">
@@ -1098,7 +1156,7 @@ details.plainfold{margin-top:1.6rem;border-top:2px solid rgba(46,58,73,.2);borde
     <summary><span class="closed">Show the use of AI</span><span class="open">Hide the use of AI</span></summary>
     <div class="ap">
       <p>This page was built with Claude by Anthropic, in one chat that began on 30 November 2026. The complete chat is handed in with this page.</p>
-      <p><strong>What the AI did.</strong> It read the five papers page by page and built a map of statements with pages. It drafted the analysis of the case and marked what is source, what is case and what is our reading. It proposed three directions for this page. It wrote the page, the interaction and the drawings as code. After each step it checked its own text against the papers.</p>
+      <p><strong>What the AI did.</strong> Based on the context we provided from the four papers named in our case and one more paper on faultlines, an AI agent helped us build this page. It built a map of statements with their pages and drafted the analysis of the case, marking what is source, what is case and what is our reading. It proposed three directions for this page. It wrote the page, the interaction and the drawings as code. After each step it checked its own text against the sources.</p>
       <p><strong>What we did.</strong> We decided at every step, and the decisions are logged. We set the rules: sources decide, and source and reading stay apart. We corrected the AI where it was wrong.</p>
       <p><strong>Documented corrections.</strong> In each case an output of the AI was wrong or too simple. Some the AI found when it checked its own text. Some we found when we reviewed its work. Each entry says which. Three examples:</p>
       <ul>
@@ -1601,6 +1659,37 @@ details.plainfold{margin-top:1.6rem;border-top:2px solid rgba(46,58,73,.2);borde
   $("next4").hidden = false;
   renderAll();
   typeLast(state.last || "Minutes: no entry yet", false);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var links = [].slice.call(document.querySelectorAll(".side a"));
+  if (!links.length || !("IntersectionObserver" in window)) { return; }
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting && byId[e.target.id]) {
+        links.forEach(function(a){ a.classList.remove("now"); a.removeAttribute("aria-current"); });
+        byId[e.target.id].classList.add("now");
+        byId[e.target.id].setAttribute("aria-current", "true");
+      }
+    });
+    if (atEnd()) { mark(links[links.length - 1]); }
+  }, {rootMargin: "-35% 0px -60% 0px"});
+  Object.keys(byId).forEach(function(id){ var el = document.getElementById(id); if (el) { io.observe(el); } });
+  var side = document.querySelector(".side"), band = document.querySelector('section[aria-labelledby="agendahead"]'), tick = false;
+  function atEnd(){ return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4; }
+  function mark(a){ links.forEach(function(x){ x.classList.remove("now"); x.removeAttribute("aria-current"); }); a.classList.add("now"); a.setAttribute("aria-current", "true"); }
+  function place(){
+    tick = false;
+    side.classList.toggle("on", band.getBoundingClientRect().bottom < side.getBoundingClientRect().top);
+    if (atEnd()) { mark(links[links.length - 1]); }
+  }
+  window.addEventListener("scroll", function(){ if (!tick) { tick = true; requestAnimationFrame(place); } }, {passive: true});
+  window.addEventListener("resize", place);
+  place();
 })();
 </script>
 </body>
